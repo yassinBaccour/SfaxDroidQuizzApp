@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:layout_margin="20dp"
+    style="@style/CustomBox"
+    android:background="@color/white"
+    android:orientation="vertical" >
+<LinearLayout
+    android:layout_below="@+id/imageView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical" >
+
+    <TextView
+        android:layout_margin="10dp"
+        android:gravity="center"
+        android:id="@+id/txtLevelHeading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:text="لقد خسرت"
+        android:textColor="@color/ColorPrimaryDark"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:layout_margin="10dp"
+        android:layout_marginTop="@dimen/dialog_button_top_margin" >
+         <LinearLayout
+            android:gravity="center_vertical"
+            android:layout_gravity="center_vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+             android:layout_marginBottom="20dp"
+            android:orientation="vertical" >
+
+             <TextView
+                 android:textColor="@android:color/black"
+                 android:gravity="center"
+                 android:layout_width="match_parent"
+                 android:layout_height="wrap_content"
+                 android:layout_alignParentRight="true"
+                 android:layout_marginRight="5dp"
+                 android:text="حصلت على"
+                 android:textAppearance="?android:attr/textAppearanceMedium" />
+
+             <TextView
+                 android:textColor="@android:color/black"
+                 android:gravity="center"
+                android:id="@+id/txtLevelScore"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left"
+                android:layout_marginLeft="5dp"
+                android:text="Your Score"
+                android:textAppearance="?android:attr/textAppearanceMedium" />
+
+             <TextView
+                 android:layout_marginTop="20dp"
+                 android:textColor="@android:color/black"
+                 android:gravity="center"
+                 android:layout_width="match_parent"
+                 android:layout_height="wrap_content"
+                 android:layout_gravity="left"
+                 android:layout_marginLeft="5dp"
+                 android:text="عدد نقاط المستوي"
+                 android:textAppearance="?android:attr/textAppearanceMedium" />
+
+             <TextView
+                 android:id="@+id/txtLevelTotalScore"
+                 android:textColor="@android:color/black"
+                android:gravity="center"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="5dp"
+                android:text="Your Score"
+                android:textAppearance="?android:attr/textAppearanceMedium" />
+
+         </LinearLayout>
+
+        <Button
+             android:id="@+id/btnPlayExit"
+             android:layout_width="@dimen/dialog_box_height"
+             android:layout_height="@dimen/dialog_button_height"
+             android:clickable="true"
+             android:text="اللعب من جديد"
+             android:visibility="gone"
+              android:background="#FEFEFE"
+              android:layout_marginTop="5dp"
+             android:textStyle="bold" 
+              android:textColor="@color/primary_text" 
+             android:textSize="@dimen/dialog_button_text_size"/>
+         
+     </LinearLayout>
+
+    <TextView
+        android:textColor="@color/ColorPrimaryDark"
+        android:layout_margin="5dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:text="تم فتح المستوي الموالي في الأسئلة المتنوعة"
+        android:gravity="center_horizontal"
+        android:id="@+id/textViewNextLevel1" />
+
+    <TextView
+        android:textColor="@color/ColorPrimaryDark"
+        android:layout_margin="5dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:text="تم تحديث رتبتك العالمية "
+        android:gravity="center_horizontal"
+        android:id="@+id/textViewNextLevel2" />
+
+</LinearLayout>
+
+
+
+    <ImageView
+        android:layout_margin="5dp"
+        android:layout_alignParentRight="true"
+        android:src="@drawable/ic_close"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/imageView" />
+</RelativeLayout>

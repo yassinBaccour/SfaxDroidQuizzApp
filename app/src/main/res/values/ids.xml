@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Google Play game services IDs.
+Save this file as res/values/games-ids.xml in your project.
+-->
+<resources>
+  <string name="app_id">329508047189</string>
+  <string name="achievement_beginner">CgkI1ZLXwcsJEAIQAQ</string>
+  <string name="achievement_started">CgkI1ZLXwcsJEAIQAg</string>
+  <string name="achievement_right_track">CgkI1ZLXwcsJEAIQAw</string>
+  <string name="achievement_good_in_gk">CgkI1ZLXwcsJEAIQBA</string>
+  <string name="achievement_master_in_gk">CgkI1ZLXwcsJEAIQBQ</string>
+  <string name="achievement_expert_in_gk">CgkI1ZLXwcsJEAIQBg</string>
+  <string name="achievement_good_luck">CgkI1ZLXwcsJEAIQBw</string>
+  <string name="achievement_fifty">CgkI1ZLXwcsJEAIQCA</string>
+  <string name="achievement_hundred">CgkI1ZLXwcsJEAIQCQ</string>
+  <string name="achievement_no_higher">CgkI1ZLXwcsJEAIQCg</string>
+  <string name="achievement_curious">CgkI1ZLXwcsJEAIQCw</string>
+  <string name="achievement_sadness">CgkI1ZLXwcsJEAIQDA</string>
+  <string name="achievement_perfectionist">CgkI1ZLXwcsJEAIQDQ</string>
+  <string name="achievement_fifty_qustions">CgkI1ZLXwcsJEAIQDg</string>
+  <string name="achievement_century_qustions">CgkI1ZLXwcsJEAIQDw</string>
+  <string name="achievement_sustained_questions">CgkI1ZLXwcsJEAIQEA</string>
+  <string name="achievement_fifly_good_answer">CgkI1ZLXwcsJEAIQEQ</string>
+  <string name="achievement_batter_and_batter">CgkI1ZLXwcsJEAIQEg</string>
+  <string name="achievement_cool">CgkI1ZLXwcsJEAIQEw</string>
+  <string name="achievement_very_good">CgkI1ZLXwcsJEAIQFA</string>
+  <string name="achievement_fentastic">CgkI1ZLXwcsJEAIQFQ</string>
+  <string name="achievement_phenomenal">CgkI1ZLXwcsJEAIQFg</string>
+  <string name="achievement_perfect">CgkI1ZLXwcsJEAIQFw</string>
+  <string name="achievement_very_curious">CgkI1ZLXwcsJEAIQGA</string>
+  <string name="leaderboard_quiz_power">CgkI1ZLXwcsJEAIQAA</string>
+  <string name="leaderboard_BestTimeScore">CgkI1ZLXwcsJEAIQGw</string>
+  <string name="leaderboard_QuranQuizzScore">CgkI1ZLXwcsJEAIQIg</string>
+  <string name="achievement_good_time">CgkI1ZLXwcsJEAIQHA</string>
+  <string name="achievement_wow_momteez">CgkI1ZLXwcsJEAIQHQ</string>
+  <string name="achievement_mothel_al_9owwa">CgkI1ZLXwcsJEAIQHg</string>
+  <string name="achievement_3abiro_al_zaman">CgkI1ZLXwcsJEAIQHw</string>
+  <string name="achievement_mo3addilo_al_zaman">CgkI1ZLXwcsJEAIQIA</string>
+  <string name="achievement_the_winner">CgkI1ZLXwcsJEAIQIQ</string>
+  <string name="achievement_quran_score_50">CgkI1ZLXwcsJEAIQIw</string>
+  <string name="achievement_quran_score_100">CgkI1ZLXwcsJEAIQJA</string>
+  <string name="achievement_quran_score_150">CgkI1ZLXwcsJEAIQJQ</string>
+  <string name="achievement_quran_score_200">CgkI1ZLXwcsJEAIQJg</string>
+  <string name="achievement_quran_score_250">CgkI1ZLXwcsJEAIQJw</string>
+  <string name="achievement_quran_score_300">CgkI1ZLXwcsJEAIQKA</string>
+  
+  <string name="achievement_quran_level_1">CgkI1ZLXwcsJEAIQKQ</string>
+  <string name="achievement_quran_level_2">CgkI1ZLXwcsJEAIQKg</string>
+  <string name="achievement_quran_level_3">CgkI1ZLXwcsJEAIQKw</string>
+  <string name="achievement_quran_level_4">CgkI1ZLXwcsJEAIQLA</string>
+  <string name="achievement_quran_level_5">CgkI1ZLXwcsJEAIQLQ</string>
+  <string name="achievement_quran_level_6">CgkI1ZLXwcsJEAIQLg</string>
+  <string name="achievement_quran_level_7">CgkI1ZLXwcsJEAIQLw</string>
+  
+  <string name="leaderboard_level_vs_time">CgkI1ZLXwcsJEAIQMA</string>
+  <string name="leaderboard_level_quran_game">CgkI1ZLXwcsJEAIQMQ</string>
+  <string name="leaderboard_Level_normal_game">CgkI1ZLXwcsJEAIQNQ</string>
+  <string name="leaderboard_True_Or_false">CgkI1ZLXwcsJEAIQNg</string>
+
+  <string name="achievement_true_false_level_1">CgkI1ZLXwcsJEAIQNw</string>
+  <string name="achievement_true_false_level_2">CgkI1ZLXwcsJEAIQOA</string>
+  <string name="achievement_true_false_level_3">CgkI1ZLXwcsJEAIQOQ</string>
+  <string name="achievement_true_false_level_4">CgkI1ZLXwcsJEAIQOg</string>
+  <string name="achievement_true_false_level_5">CgkI1ZLXwcsJEAIQOw</string>
+  <string name="achievement_true_false_level_6">CgkI1ZLXwcsJEAIQPA</string>
+  <string name="achievement_true_false_level_7">CgkI1ZLXwcsJEAIQPQ</string>
+  <string name="achievement_true_false_level_8">CgkI1ZLXwcsJEAIQPg</string>
+  
+</resources>
+

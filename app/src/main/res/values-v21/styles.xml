@@ -1,0 +1,96 @@
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar" />
+    <!-- new -->
+    <style name="style_txt_title">
+        <item name="android:textColor">@color/White</item>
+        <item name="android:textSize">@dimen/setting_header_text_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="style_txt_list_row">
+        <item name="android:textColor">@color/text_color</item>
+        <item name="android:textSize">@dimen/text_size_txt_list_row</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="style_btn_menu_button">
+        <item name="android:textColor">@color/text_color</item>
+        <item name="android:textSize">@dimen/home_menu_button_text_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="style_btn_menu">
+        <item name="android:textColor">@color/White</item>
+        <item name="android:textSize">@dimen/menu_button_text_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="style_question_no">
+        <item name="android:textColor">@color/White</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="style_question">
+        <item name="android:textColor">@color/White</item>
+        <item name="android:textSize">@dimen/question_text_size</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="style_btn_level">
+        <item name="android:textColor">@color/White</item>
+        <item name="android:textSize">@dimen/text_size_level_no</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="style_txt_score">
+        <item name="android:textColor">@color/text_color_haut</item>
+        <item name="android:textSize">@dimen/text_size_question_index</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:elevation">3dp</item>
+    </style>
+
+    <style name="style_btn_answare_option">
+        <item name="android:textColor">@color/text_color</item>
+        <item name="android:textSize">@dimen/answare_option_text_size</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:elevation">2sp</item>
+    </style>
+
+    <style name="style_question_index">
+        <item name="android:textColor">@color/text_color_haut</item>
+        <item name="android:textSize">@dimen/text_size_question_index</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:elevation">3dp</item>
+    </style>
+
+    <style name="style_question_right_wronge">
+        <item name="android:textColor">@color/text_color_haut</item>
+        <item name="android:textSize">@dimen/text_size_question_right_wronge</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="style_lbl_setting">
+        <item name="android:textColor">@color/text_color</item>
+        <item name="android:textSize">@dimen/lbl_settin_text_size</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="CustomBox">
+        <item name="android:background">@android:drawable/dialog_holo_light_frame</item>
+        <item name="android:elevation">2dp</item>
+    </style>
+
+    <style name="CustomBox2">
+        <item name="android:background">@color/bleupourbarre_color</item>
+        <item name="android:elevation">2dp</item>
+    </style>
+
+    <style name="MyTheme" parent="AppTheme">
+        <item name="android:colorPrimary">@color/colorPrimary</item>
+        <item name="android:colorPrimaryDark">@color/ColorPrimaryDark</item>
+        <item name="android:colorAccent">@color/colorAccent</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>
