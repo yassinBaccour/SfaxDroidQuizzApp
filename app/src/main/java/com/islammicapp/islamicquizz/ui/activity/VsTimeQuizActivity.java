@@ -1,14 +1,10 @@
 package com.islammicapp.islamicquizz.ui.activity;
 
 import android.app.Activity;
-import android.content.Context;
 import android.content.Intent;
-import android.media.AudioManager;
-import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.os.Handler;
-import android.os.Vibrator;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
@@ -23,6 +19,7 @@ import com.islammicapp.islamicquizz.R;
 import com.islammicapp.islamicquizz.base.SimpleActivity;
 import com.islammicapp.islamicquizz.beans.PlayQuizQuestion;
 import com.islammicapp.islamicquizz.beans.QuestionHandler;
+import com.islammicapp.islamicquizz.beans.ViewModel;
 import com.islammicapp.islamicquizz.utils.Constants;
 
 import java.util.List;
@@ -59,12 +56,7 @@ public class VsTimeQuizActivity extends SimpleActivity implements OnClickListene
 			NextAndReset();
 		}
 	};
-	private MediaPlayer rightAnsware, wrongeAnsware;
-	private AudioManager meng;
-	private int volume;
-	private Vibrator myVib;
-	private boolean isSoundEffect;
-	private boolean isVibration;
+
 
 
 	@Override
@@ -91,9 +83,7 @@ public class VsTimeQuizActivity extends SimpleActivity implements OnClickListene
 		timer = new MyCount(240000, 1000);
 		questionHandler = new QuestionHandler(getPackageName());
 		getAllGameQuestion = questionHandler.getAllGameQuestion();
-
 		NextQuestion();
-		InitSoundAndVibes();
 		StartTimer();
 	}
 
@@ -139,32 +129,6 @@ public class VsTimeQuizActivity extends SimpleActivity implements OnClickListene
 		textViewFalseQ.setText(0 + "");
 		textViewCorrectQ.setText(0 + "");
 		textViewRestQ.setText(NbRestFalseQ + "");
-	}
-	
-	public void InitSoundAndVibes() {
-		isSoundEffect = settings.getBoolean(Constants.SOUND_EFFECT, true);
-		isVibration = settings.getBoolean(Constants.VIBRATION, true);
-		if (isSoundEffect) {
-			meng = (AudioManager) this.getSystemService(Context.AUDIO_SERVICE);
-			volume = meng.getStreamVolume(AudioManager.STREAM_NOTIFICATION);
-			wrongeAnsware = MediaPlayer.create(this, R.raw.wronge_ans);
-			rightAnsware = MediaPlayer.create(this, R.raw.right_ans);
-		}
-		if (isVibration) {
-			myVib = (Vibrator) this.getSystemService(this.VIBRATOR_SERVICE);
-		}
-	}
-
-	public void playWrongSound() {
-		if (isSoundEffect && volume != 0 && wrongeAnsware != null)
-					wrongeAnsware.start();
-		if (isVibration)
-			myVib.vibrate(200);
-	}
-
-	public void rightSound() {
-		if (isSoundEffect && volume != 0 && rightAnsware != null)
-					rightAnsware.start();
 	}
 
 	public void StartTimer() {
@@ -421,12 +385,12 @@ public class VsTimeQuizActivity extends SimpleActivity implements OnClickListene
 		case R.id.btnQ1:
 			if (VerifQuestion(btnQ1.getText().toString())) {
 				btnQ1.setBackgroundResource(R.drawable.button_green);
-				rightSound();
+				ViewModel.Current.fileUtils.rightSound();
 			} else {
 				btnQ1.setBackgroundResource(R.drawable.button_red);
 				GetCorrectButton().setBackgroundResource(
 						R.drawable.button_green);
-				playWrongSound();
+				ViewModel.Current.fileUtils.playWrongSound();
 			}
 			mHandler.postDelayed(mUpdateUITimerTask, 2 * 250);
 
@@ -434,36 +398,36 @@ public class VsTimeQuizActivity extends SimpleActivity implements OnClickListene
 		case R.id.btnQ2:
 			if (VerifQuestion(btnQ2.getText().toString())) {
 				btnQ2.setBackgroundResource(R.drawable.button_green);
-				rightSound();
+				ViewModel.Current.fileUtils.rightSound();
 			} else {
 				btnQ2.setBackgroundResource(R.drawable.button_red);
 				GetCorrectButton().setBackgroundResource(
 						R.drawable.button_green);
-				playWrongSound();
+				ViewModel.Current.fileUtils.playWrongSound();
 			}
 			mHandler.postDelayed(mUpdateUITimerTask, 2 * 250);
 			break;
 		case R.id.btnQ3:
 			if (VerifQuestion(btnQ3.getText().toString())) {
 				btnQ3.setBackgroundResource(R.drawable.button_green);
-				rightSound();
+				ViewModel.Current.fileUtils.rightSound();
 			} else {
 				btnQ3.setBackgroundResource(R.drawable.button_red);
 				GetCorrectButton().setBackgroundResource(
 						R.drawable.button_green);
-				playWrongSound();
+				ViewModel.Current.fileUtils.playWrongSound();
 			}
 			mHandler.postDelayed(mUpdateUITimerTask, 2 * 250);
 			break;
 		case R.id.btnQ4:
 			if (VerifQuestion(btnQ4.getText().toString())) {
 				btnQ4.setBackgroundResource(R.drawable.button_green);
-				rightSound();
+				ViewModel.Current.fileUtils.rightSound();
 			} else {
 				btnQ4.setBackgroundResource(R.drawable.button_red);
 				GetCorrectButton().setBackgroundResource(
 						R.drawable.button_green);
-				playWrongSound();
+				ViewModel.Current.fileUtils.playWrongSound();
 			}
 			mHandler.postDelayed(mUpdateUITimerTask, 2 * 250);
 			break;

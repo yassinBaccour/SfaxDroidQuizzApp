@@ -1,8 +1,13 @@
 package com.islammicapp.islamicquizz.utils;
 
 import android.content.Context;
+import android.content.SharedPreferences;
+import android.media.AudioManager;
+import android.media.MediaPlayer;
+import android.os.Vibrator;
 import android.util.Log;
 
+import com.islammicapp.islamicquizz.R;
 import com.islammicapp.islamicquizz.beans.GameType;
 import com.islammicapp.islamicquizz.beans.QuestionReponse;
 import com.islammicapp.islamicquizz.beans.WithTimer;
@@ -25,9 +30,17 @@ import java.util.HashMap;
  */
 
 public class FileUtils {
+
     Context mContext;
+    private MediaPlayer rightAnsware, wrongeAnsware;
+    private AudioManager meng;
+    private int volume;
+    private Vibrator myVib;
+    private boolean isSoundEffect;
+    private boolean isVibration;
     public FileUtils(Context context) {
         this.mContext = context;
+        InitSoundAndVibes();
     }
 
 
@@ -142,5 +155,32 @@ public class FileUtils {
         databaseInput.close();
         databaseOutput.flush();
         databaseOutput.close();
+    }
+
+    public void InitSoundAndVibes() {
+        SharedPreferences settings = mContext.getSharedPreferences(Constants.preferenceName, 0);
+        isSoundEffect = settings.getBoolean(Constants.SOUND_EFFECT, true);
+        isVibration = settings.getBoolean(Constants.VIBRATION, true);
+        if (isSoundEffect) {
+            meng = (AudioManager) mContext.getSystemService(Context.AUDIO_SERVICE);
+            volume = meng.getStreamVolume(AudioManager.STREAM_NOTIFICATION);
+            wrongeAnsware = MediaPlayer.create(mContext, R.raw.wronge_ans);
+            rightAnsware = MediaPlayer.create(mContext, R.raw.right_ans);
+        }
+        if (isVibration) {
+            myVib = (Vibrator) mContext.getSystemService(mContext.VIBRATOR_SERVICE);
+        }
+    }
+
+    public void playWrongSound() {
+        if (isSoundEffect && volume != 0 && wrongeAnsware != null)
+            wrongeAnsware.start();
+        if (isVibration)
+            myVib.vibrate(200);
+    }
+
+    public void rightSound() {
+        if (isSoundEffect && volume != 0 && rightAnsware != null)
+            rightAnsware.start();
     }
 }
