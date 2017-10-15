@@ -1,7 +1,6 @@
 package com.islammicapp.islamicquizz.ui.activity;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -23,7 +22,6 @@ public class StarOrOverActivity extends SimpleActivity {
     private String isOver = "";
 	private String isFrom = "";
 	private TextView textViewFalseQ, textViewCorrectQ, textViewLevel;
-	private SharedPreferences settings;
 	private LinearLayout layoutInfoGame, levelimageview, levelVsTimeImageview;
 	private ImageView ImageViewLevel1, ImageViewLevel2, ImageViewLevel3,
 	ImageViewLevel4, ImageViewLevel5, ImageViewLevel6, ImageViewLevel7, ImageViewLevelWin, imagephone;
@@ -65,7 +63,6 @@ public class StarOrOverActivity extends SimpleActivity {
 		ImageViewVsTimeLevel6 = (ImageView) findViewById(R.id.ImageVsTimeViewlevel6);
 
         ImageViewLevelClickListener();
-        settings = getSharedPreferences("preferences", 0);
 		isFrom = "quran";
 		btn.setOnClickListener(new OnClickListener() {
 			@Override

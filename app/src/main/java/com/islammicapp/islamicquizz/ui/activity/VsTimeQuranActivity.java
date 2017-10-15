@@ -2,7 +2,6 @@ package com.islammicapp.islamicquizz.ui.activity;
 
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.os.Bundle;
@@ -43,7 +42,6 @@ public class VsTimeQuranActivity extends SimpleActivity {
 	private int NbRestFalseQ = 5;
 	private int NbCorrectQAllGQuran = 0;
 	private int niveau;
-	private SharedPreferences settings;
 	private Boolean IsWinOneLevel = false;
 	private MyCount timer;
 	private boolean isSoundEffect, isVibration;
@@ -60,10 +58,8 @@ public class VsTimeQuranActivity extends SimpleActivity {
     @Override
     protected void initEventAndData() {
         InitWidget();
-		settings = getSharedPreferences(Constants.preferenceName, 0);
 		timer = new MyCount(120000, 1000);
 		if (settings.getInt(Constants.settingKeyIsScoreSeven, 0) == 1) {
-			SharedPreferences.Editor edit = settings.edit();
 			edit.putInt(Constants.settingKeyIsScoreSeven, 3);
 			edit.commit();
 			NbRestFalseQ = 7;
@@ -204,7 +200,6 @@ public class VsTimeQuranActivity extends SimpleActivity {
 	
 	public void SaveLevelQuranToShared(int level)
 	{
-		SharedPreferences.Editor edit = settings.edit();
 		edit.putInt(Constants.settingKeyNiveauQuizzQuaran, level);
 		switch (level) {
 		case 2:
@@ -257,13 +252,11 @@ public class VsTimeQuranActivity extends SimpleActivity {
 	}
 
 	public void BestSessionPref(int value) {
-		SharedPreferences.Editor edit = settings.edit();
 		edit.putInt(Constants.settingKeyBestSession, value);
 		edit.commit();
 	}
 
 	public void AllGameCorrectQuestionPref(int value) {
-		SharedPreferences.Editor edit = settings.edit();
 		edit.putInt(Constants.settingKeyBestCorrectAllGame, value);
 		edit.commit();
 	}
@@ -555,7 +548,6 @@ public class VsTimeQuranActivity extends SimpleActivity {
 
 	public void UpdateQSharedPref() {
 		int nbCorrectAllGame = NbCorrectQAllGQuran + NBcorrectQ;
-		SharedPreferences.Editor edit = settings.edit();
 		edit.putInt(Constants.settingKeyCorrectQQuarant, NBcorrectQ);
 		edit.putInt(Constants.settingKeyFalseQQuran, NBFalseQ);
 		edit.putInt(Constants.settingKeyNbCorrectQAllGQuran, nbCorrectAllGame); // All Game Correct question

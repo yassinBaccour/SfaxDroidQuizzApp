@@ -3,7 +3,6 @@ package com.islammicapp.islamicquizz.ui.activity;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.os.Bundle;
@@ -45,7 +44,6 @@ public class VsTimeQuizActivity extends SimpleActivity implements OnClickListene
 	private int nbImage = 0;
 	private int nbCorrectEncien;
 	private Activity ac;
-	private SharedPreferences settings;
 	private ImageView imageViewCinquente, imageViewJoker, imageViewLifePlus,
 			imageViewJokerTime;
 	private int niveau;
@@ -106,9 +104,8 @@ public class VsTimeQuizActivity extends SimpleActivity implements OnClickListene
 	}
 
 	public void InitSharedPref() {
-		settings = getSharedPreferences("preferences", 0);
-		//niveau = settings.getInt("NiveauVsTime", 1);
-		nbCorrectEncien = settings.getInt("CorrectVsTimeGenerale", 0);
+        //niveau = settings.getInt("NiveauVsTime", 1);
+        nbCorrectEncien = settings.getInt("CorrectVsTimeGenerale", 0);
 	}
 
 	public void InitWidget() {
@@ -324,21 +321,18 @@ public class VsTimeQuizActivity extends SimpleActivity implements OnClickListene
 	}
 
 	public void UpdateQSharedPref() {
-		SharedPreferences.Editor edit = settings.edit();
 		edit.putInt("NBcorrectQ", nbCorrectQuestionPerLevel);
 		edit.putInt("NBFalseQ", NBFalseQ);
 		edit.commit();
 	}
 
 	public void SaveNbCorrectAllGame() {
-		SharedPreferences.Editor edit = settings.edit();
 		int nbCorrectAllGame = nbCorrectQuestionPerLevel + nbCorrectEncien;
 		edit.putInt("CorrectVsTimeGenerale", nbCorrectAllGame);
 		edit.commit();
 	}
 
 	public void SaveLevelShared(int level) {
-		SharedPreferences.Editor edit = settings.edit();
 		edit.putInt("NiveauVsTime", level);
 		edit.commit();
 	}

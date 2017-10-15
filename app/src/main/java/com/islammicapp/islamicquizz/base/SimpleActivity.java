@@ -1,10 +1,12 @@
 package com.islammicapp.islamicquizz.base;
 
 import android.app.Activity;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.support.annotation.Nullable;
 
 import com.islammicapp.islamicquizz.IslamicQuizzApplication;
+import com.islammicapp.islamicquizz.utils.Constants;
 
 import butterknife.ButterKnife;
 import butterknife.Unbinder;
@@ -16,6 +18,8 @@ import butterknife.Unbinder;
 public abstract class SimpleActivity extends Activity {
 
     protected Activity mContext;
+    protected SharedPreferences settings;
+    protected SharedPreferences.Editor edit;
     private Unbinder mUnBinder;
 
     @Override
@@ -30,6 +34,8 @@ public abstract class SimpleActivity extends Activity {
     }
 
     protected void onViewCreated() {
+        settings = getSharedPreferences(Constants.preferenceName, 0);
+        edit = settings.edit();
     }
 
     @Override

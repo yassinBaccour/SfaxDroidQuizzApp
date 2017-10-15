@@ -2,17 +2,11 @@ package com.islammicapp.islamicquizz.ui.activity;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.net.Uri;
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
-import android.widget.TextView;
 
-import com.google.android.gms.appindexing.Action;
-import com.google.android.gms.appindexing.AppIndex;
 import com.google.android.gms.games.Games;
 import com.islammicapp.islamicquizz.Listener;
 import com.islammicapp.islamicquizz.ProgressWheel;
@@ -225,7 +219,7 @@ public class HomeActivity extends GameServiceBaseActivity implements
                 UnlockAchivmentForQuranActivity();
             }
         } else if (settings.getInt("isConnected", 0) == 0) {
-            ShowToast();
+            ViewModel.Current.device.ShowToast(this);
         }
         Constants.isFromActivity = "";
         Constants.isOverGame = "";
@@ -249,21 +243,6 @@ public class HomeActivity extends GameServiceBaseActivity implements
     }
 
     // ************************ Toast ******************************
-    public void ShowToast() {
-        View customView = getLayoutInflater().inflate(R.layout.toast_need_login, null);
-        Crouton.show(this, customView);
-    }
-
-    public void ShowToast(String txttitre, String txtmessage) {
-        LayoutInflater inflater = getLayoutInflater();
-        View layout = inflater.inflate(R.layout.toast_need_login,
-                (ViewGroup) findViewById(R.id.rootLayout));
-        TextView titre = (TextView) layout.findViewById(R.id.title);
-        titre.setText(txttitre);
-        TextView messsage = (TextView) layout.findViewById(R.id.message);
-        messsage.setText(txtmessage);
-        Crouton.show(this, layout);
-    }
 
     @Override
     public void onClick(View v) {
@@ -288,10 +267,10 @@ public class HomeActivity extends GameServiceBaseActivity implements
                 ViewModel.Current.device.RateApplication(this);
                 break;
             case R.id.btnVsTime:
-                OpenVsTimeActivity();
+                ViewModel.Current.device.OpenVsTimeActivity(this);
                 break;
             case R.id.btnQuran:
-                OpenQuranActivty();
+                ViewModel.Current.device.OpenQuranActivty(this);
                 break;
             case R.id.btnTrueFalse:
                 OpenTrueOrFalseGame();
@@ -369,21 +348,6 @@ public class HomeActivity extends GameServiceBaseActivity implements
                 .addToBackStack("tag").commit();
     }
 
-    public void OpenQuranActivty() {
-        Intent quranintent = new Intent(this, StarOrOverActivity.class);
-        quranintent.putExtra("isFrom", "quran");
-        quranintent.putExtra("isOver", "new");
-        startActivity(quranintent);
-
-    }
-
-    public void OpenVsTimeActivity() {
-        Intent vstimeintent = new Intent(this, StarOrOverActivity.class);
-        vstimeintent.putExtra("isFrom", "time");
-        vstimeintent.putExtra("isOver", "new");
-        startActivity(vstimeintent);
-    }
-
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -394,8 +358,8 @@ public class HomeActivity extends GameServiceBaseActivity implements
         if (isSignedIn()) {
             Games.Achievements.unlock(getApiClient(), getString(achievementId));
         } else {
-            ShowToast(getString(R.string.achievement) + " - " + fallbackString,
-                    getString(R.string.messagetosingup));
+            ViewModel.Current.device.ShowToast(getString(R.string.achievement) + " - " + fallbackString,
+                    getString(R.string.messagetosingup), this);
         }
     }
 
@@ -486,31 +450,5 @@ public class HomeActivity extends GameServiceBaseActivity implements
         updateLeaderboardsTrueOrFalse(settings.getInt(
                 "trueVSfalseCorrect", 0));
         OpenAfterTrueFalseFragment();
-    }
-
-    @Override
-    public void onStart() {
-        super.onStart();
-        client.connect();
-        Action viewAction = Action.newAction(
-                Action.TYPE_VIEW,
-                "Home Page",
-                Uri.parse("http://host/path"),
-                Uri.parse("android-app://com.islammicapp.islamicquizz/http/host/path")
-        );
-        AppIndex.AppIndexApi.start(client, viewAction);
-    }
-
-    @Override
-    public void onStop() {
-        super.onStop();
-        Action viewAction = Action.newAction(
-                Action.TYPE_VIEW,
-                "Home Page",
-                Uri.parse("http://host/path"),
-                Uri.parse("android-app://com.islammicapp.islamicquizz/http/host/path")
-        );
-        AppIndex.AppIndexApi.end(client, viewAction);
-        client.disconnect();
     }
 }

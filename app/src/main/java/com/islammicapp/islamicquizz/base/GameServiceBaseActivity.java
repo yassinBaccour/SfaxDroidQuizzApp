@@ -1,7 +1,10 @@
 package com.islammicapp.islamicquizz.base;
 
 import android.content.SharedPreferences;
+import android.net.Uri;
 
+import com.google.android.gms.appindexing.Action;
+import com.google.android.gms.appindexing.AppIndex;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.api.GoogleApiClient;
 
@@ -30,6 +33,32 @@ public class GameServiceBaseActivity extends BaseGameActivity implements GoogleA
 
     @Override
     public void onConnectionFailed(ConnectionResult arg0) {
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        client.connect();
+        Action viewAction = Action.newAction(
+                Action.TYPE_VIEW,
+                "Home Page",
+                Uri.parse("http://host/path"),
+                Uri.parse("android-app://com.islammicapp.islamicquizz/http/host/path")
+        );
+        AppIndex.AppIndexApi.start(client, viewAction);
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        Action viewAction = Action.newAction(
+                Action.TYPE_VIEW,
+                "Home Page",
+                Uri.parse("http://host/path"),
+                Uri.parse("android-app://com.islammicapp.islamicquizz/http/host/path")
+        );
+        AppIndex.AppIndexApi.end(client, viewAction);
+        client.disconnect();
     }
 
 }
