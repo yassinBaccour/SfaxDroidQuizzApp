@@ -1,6 +1,19 @@
 package com.islammicapp.islamicquizz.utils;
 
 public class Constants {
+    public static final String PREFS_NAME = "preferences";
+    public static final String SOUND_EFFECT = "sound_effect";
+    public static final String VIBRATION = "vibration";
+    public static final String TOTAL_SCORE = "total_score";
+    // Achivement
+    public static final String LEVEL_COMPLETED = "level_completed";
+    public static final String IS_LAST_LEVEL_COMPLETED = "is_last_level_completed";
+    public static final String LAST_LEVEL_SCORE = "last_level_score";
+    public static final String HOW_MANY_TIMES_PLAY_QUIZ = "how_many_time_play_quiz";
+    public static final String COUNT_QUESTION_COMPLETED = "count_question_completed";
+    public static final String COUNT_RIGHT_ANSWARE_QUESTIONS = "count_right_answare_questions";
+    public static final String VERY_CURIOUS_UNLOCK = "is_very_curious_unlocked";
+    public static final String DATABASE_NAME = "database.db";
     public static String preferenceName = "preferences";
     public static String isOver = "isOver";
     public static String isFrom = "isFrom";

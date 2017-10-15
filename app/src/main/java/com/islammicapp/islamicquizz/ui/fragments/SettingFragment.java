@@ -1,64 +1,56 @@
 package com.islammicapp.islamicquizz.ui.fragments;
 
 import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.support.v4.app.Fragment;
 import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
-import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.ToggleButton;
 
 import com.islammicapp.islamicquizz.Listener;
 import com.islammicapp.islamicquizz.R;
-import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
+import com.islammicapp.islamicquizz.base.SimpleFragment;
+import com.islammicapp.islamicquizz.utils.Constants;
 
-public class SettingFragment extends Fragment implements OnClickListener {
+public class SettingFragment extends SimpleFragment implements OnClickListener {
 
     private Listener mListener = null;
     private ToggleButton toggleSoundEffect,
 			toggleVibration;
 	private boolean isSoundEffect, isVibration;
     private SharedPreferences settings;
-    private ImageView imageViewQuraGame;
-    private View v;
-	
+
 	@Override
 	public void onDestroyView() {
 		mListener.SetButtonDesactived(false);
 		super.onDestroyView();
 	}
-	public void setListener(Listener l) {
-		mListener = l;
+
+	@Override
+	protected int getLayoutId() {
+		return R.layout.fragment_setting;
 	}
 
 	@Override
-	public View onCreateView(LayoutInflater inflater, ViewGroup container,
-		Bundle savedInstanceState) {
+	protected void initEventAndData() {
 		mListener.SetButtonDesactived(true);
-		v = inflater.inflate(R.layout.fragment_setting, container, false);
-		settings = getActivity().getSharedPreferences(HomeActivity.PREFS_NAME, 0);
-
+		settings = getActivity().getSharedPreferences(Constants.PREFS_NAME, 0);
 		isSoundEffect = settings.getBoolean(
-				HomeActivity.SOUND_EFFECT, true);
-		isVibration = settings.getBoolean(HomeActivity.VIBRATION,
+				Constants.SOUND_EFFECT, true);
+		isVibration = settings.getBoolean(Constants.VIBRATION,
 				true);
-
-		toggleSoundEffect = (ToggleButton) v.findViewById(R.id.toggleSoundEffect);
+		toggleSoundEffect = (ToggleButton) mView.findViewById(R.id.toggleSoundEffect);
 		toggleSoundEffect.setOnClickListener(this);
 		toggleSoundEffect.setText(null);
 		toggleSoundEffect.setChecked(isSoundEffect);
-
-		toggleVibration = (ToggleButton) v.findViewById(R.id.toggleVibration);
+		toggleVibration = (ToggleButton) mView.findViewById(R.id.toggleVibration);
 		toggleVibration.setOnClickListener(this);
 		toggleVibration.setText(null);
 		toggleVibration.setChecked(isVibration);
-
-		return v;
 	}
 
+	public void setListener(Listener l) {
+		mListener = l;
+	}
 
     public void onClick(View v) {
 		Log.i("info", "Start");
@@ -68,14 +60,14 @@ public class SettingFragment extends Fragment implements OnClickListener {
 			SharedPreferences.Editor editor = settings.edit();
 			Log.i("info", "" + toggleSoundEffect.isChecked());
 			editor = settings.edit();
-			editor.putBoolean(HomeActivity.SOUND_EFFECT,
+			editor.putBoolean(Constants.SOUND_EFFECT,
 					toggleSoundEffect.isChecked());
 			editor.commit();
 			break;
 		case R.id.toggleVibration:
 			Log.i("info", "" + toggleVibration.isChecked());
 			editor = settings.edit();
-			editor.putBoolean(HomeActivity.VIBRATION,
+			editor.putBoolean(Constants.VIBRATION,
 					toggleVibration.isChecked());
 			editor.commit();
 			break;

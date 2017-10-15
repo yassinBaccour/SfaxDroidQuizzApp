@@ -2,7 +2,7 @@ apply plugin: 'com.android.application'
 
 android {
     compileSdkVersion 25
-    buildToolsVersion "25.0.2"
+    buildToolsVersion '26.0.2'
 
     defaultConfig {
         applicationId "com.islammicapp.islamicquizz"
@@ -31,10 +31,14 @@ dependencies {
     compile 'com.google.android.gms:play-services:11.0.4'
     compile 'net.hockeyapp.android:HockeySDK:4.0.1'
     compile 'com.github.iammert:ProgressLayout:a2ac196500'
+    compile 'com.jakewharton:butterknife:8.8.1'
+    annotationProcessor 'com.jakewharton:butterknife-compiler:8.8.1'
 
     repositories {
         jcenter()
         maven { url "https://jitpack.io" }
     }
+
+    apply plugin: 'com.jakewharton.butterknife'
 }
 

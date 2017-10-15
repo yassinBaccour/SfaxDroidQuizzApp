@@ -1,6 +1,7 @@
 package com.islammicapp.islamicquizz.utils;
 
 import android.content.Context;
+import android.util.Log;
 
 import com.islammicapp.islamicquizz.beans.GameType;
 import com.islammicapp.islamicquizz.beans.QuestionReponse;
@@ -10,8 +11,12 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -83,5 +88,59 @@ public class FileUtils {
             e.printStackTrace();
         }
         return formList;
+    }
+
+    public void checkDB(Context context) {
+        try {
+            String packageName = context.getPackageName();
+            String destPath = "/data/data/" + packageName + "/databases";
+            String fullPath = "/data/data/" + packageName + "/databases/"
+                    + Constants.DATABASE_NAME;
+            // this database folder location
+            File f = new File(destPath);
+            // this database file location
+            File obj = new File(fullPath);
+            // check if databases folder exists or not. if not create it
+            if (!f.exists()) {
+                f.mkdirs();
+                f.createNewFile();
+            } else {
+                boolean isDelete = f.delete();
+                Log.i("Delete", "Delete" + isDelete);
+
+            }
+            // check database file exists or not, if not copy database from
+            // assets
+            if (!obj.exists()) {
+                CopyDB(fullPath, context);
+            } else {
+                CopyDB(fullPath, context);
+            }
+
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void CopyDB(String path, Context context) throws IOException {
+
+        InputStream databaseInput = null;
+        String outFileName = path;
+        OutputStream databaseOutput = new FileOutputStream(outFileName);
+
+        byte[] buffer = new byte[1024];
+        int length;
+
+        // open database file from asset folder
+        databaseInput = context.getAssets().open(Constants.DATABASE_NAME);
+        while ((length = databaseInput.read(buffer)) > 0) {
+            databaseOutput.write(buffer, 0, length);
+            databaseOutput.flush();
+        }
+        databaseInput.close();
+        databaseOutput.flush();
+        databaseOutput.close();
     }
 }

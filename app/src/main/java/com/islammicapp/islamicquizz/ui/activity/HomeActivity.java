@@ -1,11 +1,9 @@
 package com.islammicapp.islamicquizz.ui.activity;
 
-import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,14 +13,14 @@ import android.widget.TextView;
 
 import com.google.android.gms.appindexing.Action;
 import com.google.android.gms.appindexing.AppIndex;
-import com.google.android.gms.common.ConnectionResult;
-import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.games.Games;
 import com.islammicapp.islamicquizz.Listener;
 import com.islammicapp.islamicquizz.ProgressWheel;
 import com.islammicapp.islamicquizz.R;
 import com.islammicapp.islamicquizz.base.BaseGameActivity;
+import com.islammicapp.islamicquizz.base.GameServiceBaseActivity;
 import com.islammicapp.islamicquizz.beans.GameData;
+import com.islammicapp.islamicquizz.beans.ViewModel;
 import com.islammicapp.islamicquizz.ui.fragments.NormalGameFinishedDialogFragment;
 import com.islammicapp.islamicquizz.ui.fragments.SettingFragment;
 import com.islammicapp.islamicquizz.ui.fragments.TrueFalseGameFinishedDialogFragment;
@@ -30,84 +28,39 @@ import com.islammicapp.islamicquizz.ui.fragments.VsIsTrueOrFalseFragment;
 import com.islammicapp.islamicquizz.ui.fragments.VsNormalGameFragment;
 import com.islammicapp.islamicquizz.utils.Constants;
 
-import net.hockeyapp.android.CrashManager;
-
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-
 import de.keyboardsurfer.android.widget.crouton.Crouton;
 import de.keyboardsurfer.android.widget.crouton.Style;
 
-public class HomeActivity extends BaseGameActivity implements
-        View.OnClickListener, GoogleApiClient.OnConnectionFailedListener,
+public class HomeActivity extends GameServiceBaseActivity implements
+        View.OnClickListener,
         Listener {
-    public static final String PREFS_NAME = "preferences";
-    public static final String SOUND_EFFECT = "sound_effect";
-    public static final String VIBRATION = "vibration";
-    public static final String TOTAL_SCORE = "total_score";
-    // Achivement
-    public static final String LEVEL_COMPLETED = "level_completed";
-    public static final String IS_LAST_LEVEL_COMPLETED = "is_last_level_completed";
-    public static final String LAST_LEVEL_SCORE = "last_level_score";
-    public static final String HOW_MANY_TIMES_PLAY_QUIZ = "how_many_time_play_quiz";
-    public static final String COUNT_QUESTION_COMPLETED = "count_question_completed";
-    public static final String COUNT_RIGHT_ANSWARE_QUESTIONS = "count_right_answare_questions";
-    public static final String VERY_CURIOUS_UNLOCK = "is_very_curious_unlocked";
-    private static final String DATABASE_NAME = "database.db";
+
     private static long back_pressed;
     final int RC_UNUSED = 5001;
     public boolean isAfterNormalOpen = false;
     public boolean isInTrueFalseGame = false;
     public int CompagneCurrentLevel = 1;
-    SharedPreferences settings;
     VsNormalGameFragment mQuizPlayFragment;
-    VsIsTrueOrFalseFragment copie;
+    VsIsTrueOrFalseFragment vsIsTrueOrFalseFragment;
     SettingFragment mSettings;
     NormalGameFinishedDialogFragment mafterNormalGame;
     TrueFalseGameFinishedDialogFragment mafterTrueOrFalse;
-    Context context;
     private Button btnPlay, btnLeaderboard, btnAchievement, btnLearning,
             btnVsTime, btnQuran, btnTrueFalse;
     private ImageView btnRate, btnSetting;
-    private GameData gameData;
-    private GoogleApiClient client;
 
     public HomeActivity() {
         super(BaseGameActivity.CLIENT_GAMES | BaseGameActivity.CLIENT_APPSTATE);
-    }
-
-    public void SetFalse() {
-        if (copie != null)
-            copie.SetFalse();
-    }
-
-    public void SetCorrect() {
-        if (copie != null)
-            copie.SetCorrect();
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_menu_home);
-        context = getApplicationContext();
-        settings = getSharedPreferences(HomeActivity.PREFS_NAME, 0);
-        gameData = new GameData(
-                getSharedPreferences(HomeActivity.PREFS_NAME, 0));
-        Intent intent = getIntent();
         InitWidget();
         InitFragment();
-        checkDB();
+        ViewModel.Current.fileUtils.checkDB(this);
         beginUserInitiatedSignIn();
-        client = new GoogleApiClient.Builder(this).addApi(AppIndex.API).build();
-    }
-
-    private void checkForCrashes() {
-        CrashManager.register(this);
     }
 
     public void InitWidget() {
@@ -140,10 +93,19 @@ public class HomeActivity extends BaseGameActivity implements
         mafterNormalGame.setListener(this);
         mafterTrueOrFalse = new TrueFalseGameFinishedDialogFragment();
         mafterTrueOrFalse.setListener(this);
-        copie = new VsIsTrueOrFalseFragment();
-        copie.setListener(this);
+        vsIsTrueOrFalseFragment = new VsIsTrueOrFalseFragment();
+        vsIsTrueOrFalseFragment.setListener(this);
     }
 
+    public void SetFalse() {
+        if (vsIsTrueOrFalseFragment != null)
+            vsIsTrueOrFalseFragment.SetFalse();
+    }
+
+    public void SetCorrect() {
+        if (vsIsTrueOrFalseFragment != null)
+            vsIsTrueOrFalseFragment.SetCorrect();
+    }
     @Override
     public void updateLeaderboardsVsTime(int finalScore) {
         if (isSignedIn()) {
@@ -323,7 +285,7 @@ public class HomeActivity extends BaseGameActivity implements
                 OpenSettingsFragment();
                 break;
             case R.id.btnRate:
-                RateApplication();
+                ViewModel.Current.device.RateApplication(this);
                 break;
             case R.id.btnVsTime:
                 OpenVsTimeActivity();
@@ -340,7 +302,7 @@ public class HomeActivity extends BaseGameActivity implements
     public void OpenTrueOrFalseGame() {
         isInTrueFalseGame = true;
         getSupportFragmentManager().beginTransaction()
-                .replace(R.id.fragment_container, copie)
+                .replace(R.id.fragment_container, vsIsTrueOrFalseFragment)
                 .addToBackStack("tag").commit();
     }
 
@@ -359,7 +321,7 @@ public class HomeActivity extends BaseGameActivity implements
     public void OpenLeaderboardList() {
         if (isSignedIn()) {
             SharedPreferences.Editor edit = settings.edit();
-            edit.putInt(VERY_CURIOUS_UNLOCK, 1);
+            edit.putInt(Constants.VERY_CURIOUS_UNLOCK, 1);
             edit.commit();
             unlockAchievement(R.string.achievement_very_curious,
                     "Very Curious");
@@ -422,90 +384,11 @@ public class HomeActivity extends BaseGameActivity implements
         startActivity(vstimeintent);
     }
 
-    public void RateApplication() {
-        String appPackageName = getPackageName();
-        Intent marketIntent = new Intent(Intent.ACTION_VIEW,
-                Uri.parse("market://details?id=" + appPackageName));
-        marketIntent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY
-                | Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET);
-        startActivity(marketIntent);
-    }
-
-    public void checkDB() {
-        try {
-            String packageName = this.getPackageName();
-            String destPath = "/data/data/" + packageName + "/databases";
-            String fullPath = "/data/data/" + packageName + "/databases/"
-                    + DATABASE_NAME;
-            // this database folder location
-            File f = new File(destPath);
-            // this database file location
-            File obj = new File(fullPath);
-            // check if databases folder exists or not. if not create it
-            if (!f.exists()) {
-                f.mkdirs();
-                f.createNewFile();
-            } else {
-                boolean isDelete = f.delete();
-                Log.i("Delete", "Delete" + isDelete);
-
-            }
-            // check database file exists or not, if not copy database from
-            // assets
-            if (!obj.exists()) {
-                this.CopyDB(fullPath);
-            } else {
-                this.CopyDB(fullPath);
-            }
-
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void CopyDB(String path) throws IOException {
-
-        InputStream databaseInput = null;
-        String outFileName = path;
-        OutputStream databaseOutput = new FileOutputStream(outFileName);
-
-        byte[] buffer = new byte[1024];
-        int length;
-
-        // open database file from asset folder
-        databaseInput = this.getAssets().open(DATABASE_NAME);
-        while ((length = databaseInput.read(buffer)) > 0) {
-            databaseOutput.write(buffer, 0, length);
-            databaseOutput.flush();
-        }
-        databaseInput.close();
-        databaseOutput.flush();
-        databaseOutput.close();
-    }
-
-    @Override
-    public void onSignInFailed() {
-        // TODO Auto-generated method stub
-    }
-
-    @Override
-    public void onSignInSucceeded() {
-        // TODO Auto-generated method stub
-        SharedPreferences.Editor edit = settings.edit();
-        edit.putInt("isConnected", 1);
-        edit.commit();
-    }
-
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
     }
 
-    @Override
-    public void onConnectionFailed(ConnectionResult arg0) {
-    }
 
     public void unlockAchievement(int achievementId, String fallbackString) {
         if (isSignedIn()) {
@@ -544,7 +427,7 @@ public class HomeActivity extends BaseGameActivity implements
     public void onBackPressed() {
         if (isInTrueFalseGame) {
             isInTrueFalseGame = false;
-            copie.StopTimer();
+            vsIsTrueOrFalseFragment.StopTimer();
         }
         RemoveToast();
         RemoveAllFragmentAndRestoreView();
@@ -608,18 +491,11 @@ public class HomeActivity extends BaseGameActivity implements
     @Override
     public void onStart() {
         super.onStart();
-
-        // ATTENTION: This was auto-generated to implement the App Indexing API.
-        // See https://g.co/AppIndexing/AndroidStudio for more information.
         client.connect();
         Action viewAction = Action.newAction(
-                Action.TYPE_VIEW, // TODO: choose an action type.
-                "Home Page", // TODO: Define a title for the content shown.
-                // TODO: If you have web page content that matches this app activity's content,
-                // make sure this auto-generated web page URL is correct.
-                // Otherwise, set the URL to null.
+                Action.TYPE_VIEW,
+                "Home Page",
                 Uri.parse("http://host/path"),
-                // TODO: Make sure this auto-generated app URL is correct.
                 Uri.parse("android-app://com.islammicapp.islamicquizz/http/host/path")
         );
         AppIndex.AppIndexApi.start(client, viewAction);
@@ -628,17 +504,10 @@ public class HomeActivity extends BaseGameActivity implements
     @Override
     public void onStop() {
         super.onStop();
-
-        // ATTENTION: This was auto-generated to implement the App Indexing API.
-        // See https://g.co/AppIndexing/AndroidStudio for more information.
         Action viewAction = Action.newAction(
-                Action.TYPE_VIEW, // TODO: choose an action type.
-                "Home Page", // TODO: Define a title for the content shown.
-                // TODO: If you have web page content that matches this app activity's content,
-                // make sure this auto-generated web page URL is correct.
-                // Otherwise, set the URL to null.
+                Action.TYPE_VIEW,
+                "Home Page",
                 Uri.parse("http://host/path"),
-                // TODO: Make sure this auto-generated app URL is correct.
                 Uri.parse("android-app://com.islammicapp.islamicquizz/http/host/path")
         );
         AppIndex.AppIndexApi.end(client, viewAction);

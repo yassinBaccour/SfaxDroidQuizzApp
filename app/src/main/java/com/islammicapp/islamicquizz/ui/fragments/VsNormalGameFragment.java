@@ -4,27 +4,24 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
-import android.os.Bundle;
 import android.os.Handler;
 import android.os.Vibrator;
-import android.support.v4.app.Fragment;
 import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 
 import com.islammicapp.islamicquizz.Listener;
 import com.islammicapp.islamicquizz.R;
+import com.islammicapp.islamicquizz.base.SimpleFragment;
 import com.islammicapp.islamicquizz.beans.PlayQuizLevel;
-import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
+import com.islammicapp.islamicquizz.utils.Constants;
 
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class VsNormalGameFragment extends Fragment implements OnClickListener {
+public class VsNormalGameFragment extends SimpleFragment implements OnClickListener {
 
     public static boolean inActivity = false;
     private static int levelNo = 1;
@@ -44,8 +41,8 @@ public class VsNormalGameFragment extends Fragment implements OnClickListener {
     private Button btnOpt1, btnOpt2, btnOpt3, btnOpt4;
     private TextView txtQuestion, txtScore, txtLevel, quizImage, txtTrueQuestion, txtFalseQuestion;
     private MediaPlayer rightAnsware, wrongeAnsware;
-    private View v;
     private Listener mListener = null;
+
     private final Runnable mUpdateUITimerTask = new Runnable() {
         public void run() {
             btnOpt1.setBackgroundResource(R.drawable.button_blue);
@@ -57,18 +54,16 @@ public class VsNormalGameFragment extends Fragment implements OnClickListener {
     };
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        inActivity = true;
-        v = inflater.inflate(R.layout.fragment_normal_game, container, false);
-        settings = getActivity().getSharedPreferences(
-                HomeActivity.PREFS_NAME, 0);
-        InitWidget();
-        InitAdmob();
-        return v;
+    protected int getLayoutId() {
+        return R.layout.fragment_normal_game;
     }
 
-    public void InitAdmob() {
+    @Override
+    protected void initEventAndData() {
+        inActivity = true;
+        settings = getActivity().getSharedPreferences(
+                Constants.PREFS_NAME, 0);
+        InitWidget();
     }
 
     void UpdateUi() {
@@ -297,16 +292,16 @@ public class VsNormalGameFragment extends Fragment implements OnClickListener {
     private void saveScore() {
         editor = settings.edit();
         mListener.getGameData().setTotalScore(totalScore);
-        editor.putInt(HomeActivity.LAST_LEVEL_SCORE, score);
+        editor.putInt(Constants.LAST_LEVEL_SCORE, score);
         if (correctQuestion >= 7) {
             unlockLevelCompletedAchivement(levelNo);
             levelNo++;
-            editor.putBoolean(HomeActivity.IS_LAST_LEVEL_COMPLETED,
+            editor.putBoolean(Constants.IS_LAST_LEVEL_COMPLETED,
                     true);
             mListener.getGameData().setLevelCompleted(levelNo);
             mListener.updateNormalGameScore(levelNo);
         } else {
-            editor.putBoolean(HomeActivity.IS_LAST_LEVEL_COMPLETED,
+            editor.putBoolean(Constants.IS_LAST_LEVEL_COMPLETED,
                     false);
         }
         mListener.getGameData().saveDataLocal(settings);
@@ -353,32 +348,32 @@ public class VsNormalGameFragment extends Fragment implements OnClickListener {
     private void InitWidget() {
         isSoundOn = settings.getBoolean("silentMode", true);
         levelNo = mListener.getGameData().getLevelCompleted();
-        txtQuestion = (TextView) v.findViewById(R.id.txt_question);
-        txtLevel = (TextView) v.findViewById(R.id.txtLevel);
+        txtQuestion = (TextView) mView.findViewById(R.id.txt_question);
+        txtLevel = (TextView) mView.findViewById(R.id.txtLevel);
         txtLevel.setText(levelNo + "");
-        btnOpt1 = (Button) v.findViewById(R.id.btnOpt1);
+        btnOpt1 = (Button) mView.findViewById(R.id.btnOpt1);
         btnOpt1.setOnClickListener(this);
-        btnOpt2 = (Button) v.findViewById(R.id.btnOpt2);
+        btnOpt2 = (Button) mView.findViewById(R.id.btnOpt2);
         btnOpt2.setOnClickListener(this);
-        btnOpt3 = (Button) v.findViewById(R.id.btnOpt3);
+        btnOpt3 = (Button) mView.findViewById(R.id.btnOpt3);
         btnOpt3.setOnClickListener(this);
-        btnOpt4 = (Button) v.findViewById(R.id.btnOpt4);
+        btnOpt4 = (Button) mView.findViewById(R.id.btnOpt4);
         btnOpt4.setOnClickListener(this);
         btnOpt1.setBackgroundResource(R.drawable.button_blue);
         btnOpt2.setBackgroundResource(R.drawable.button_blue);
         btnOpt3.setBackgroundResource(R.drawable.button_blue);
         btnOpt4.setBackgroundResource(R.drawable.button_blue);
-        txtTrueQuestion = (TextView) v.findViewById(R.id.txtTrueQuestion);
+        txtTrueQuestion = (TextView) mView.findViewById(R.id.txtTrueQuestion);
         txtTrueQuestion.setText("0");
-        txtFalseQuestion = (TextView) v.findViewById(R.id.txtFalseQuestion);
+        txtFalseQuestion = (TextView) mView.findViewById(R.id.txtFalseQuestion);
         txtFalseQuestion.setText("0");
-        quizImage = (TextView) v.findViewById(R.id.imgQuiz);
+        quizImage = (TextView) mView.findViewById(R.id.imgQuiz);
         isSoundEffect = settings.getBoolean(
-                HomeActivity.SOUND_EFFECT, true);
-        isVibration = settings.getBoolean(HomeActivity.VIBRATION,
+                Constants.SOUND_EFFECT, true);
+        isVibration = settings.getBoolean(Constants.VIBRATION,
                 true);
         totalScore = mListener.getGameData().getTotalScore();
-        txtScore = (TextView) v.findViewById(R.id.txtScore);
+        txtScore = (TextView) mView.findViewById(R.id.txtScore);
         txtScore.setText("" + totalScore);
         level = new PlayQuizLevel(levelNo, NO_OF_QUESTION, getActivity());
         if (level.getLevelNo() < 16) {

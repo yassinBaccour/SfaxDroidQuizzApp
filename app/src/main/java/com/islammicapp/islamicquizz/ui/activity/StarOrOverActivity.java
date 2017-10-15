@@ -1,6 +1,5 @@
 package com.islammicapp.islamicquizz.ui.activity;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -15,12 +14,13 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.islammicapp.islamicquizz.R;
+import com.islammicapp.islamicquizz.base.SimpleActivity;
 import com.islammicapp.islamicquizz.utils.Constants;
 
 import de.keyboardsurfer.android.widget.crouton.Crouton;
 
-public class StarOrOverActivity extends Activity {
-	private String isOver = "";
+public class StarOrOverActivity extends SimpleActivity {
+    private String isOver = "";
 	private String isFrom = "";
 	private TextView textViewFalseQ, textViewCorrectQ, textViewLevel;
 	private SharedPreferences settings;
@@ -33,10 +33,13 @@ public class StarOrOverActivity extends Activity {
 	private Button btn;
 
 	@Override
-	protected void onCreate(Bundle savedInstanceState) {
-		super.onCreate(savedInstanceState);
-		setContentView(R.layout.activity_star_or_over);
-		btn = (Button) findViewById(R.id.ButtonStarNewGame);
+    protected int getLayout() {
+        return R.layout.activity_star_or_over;
+    }
+
+    @Override
+    protected void initEventAndData() {
+        btn = (Button) findViewById(R.id.ButtonStarNewGame);
 		TextView oerOrWin = (TextView) findViewById(R.id.textViewOverOrWIn);
 		textViewFalseQ = (TextView) findViewById(R.id.textViewFalseQ);
 		textViewCorrectQ = (TextView) findViewById(R.id.textViewCorrectQ);
@@ -61,14 +64,14 @@ public class StarOrOverActivity extends Activity {
 		ImageViewVsTimeLevel5 = (ImageView) findViewById(R.id.ImageVsTimeViewlevel5);
 		ImageViewVsTimeLevel6 = (ImageView) findViewById(R.id.ImageVsTimeViewlevel6);
 
-		ImageViewLevelClickListener(); 
-		settings = getSharedPreferences("preferences", 0);
+        ImageViewLevelClickListener();
+        settings = getSharedPreferences("preferences", 0);
 		isFrom = "quran";
 		btn.setOnClickListener(new OnClickListener() {
 			@Override
 			public void onClick(View v) {
-	                    beginPlayingGame();
-			}
+                beginPlayingGame();
+            }
 		});
 		Intent intent = getIntent();
 		Bundle bundle = intent.getExtras();
@@ -76,7 +79,7 @@ public class StarOrOverActivity extends Activity {
 			isOver = bundle.getString("isOver");
 			isFrom = bundle.getString("isFrom");
 		}
-		
+
 		if (isFrom.equalsIgnoreCase("quran") && !isFrom.isEmpty())
 		{
 			levelVsTimeImageview.setVisibility(View.GONE);
@@ -84,13 +87,11 @@ public class StarOrOverActivity extends Activity {
 			RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
 			params.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, RelativeLayout.TRUE);
             params.addRule(RelativeLayout.CENTER_HORIZONTAL, RelativeLayout.TRUE);
-            params.setMargins(0,0,0,5);
-			levelimageview.setLayoutParams(params);
+            params.setMargins(0, 0, 0, 5);
+            levelimageview.setLayoutParams(params);
 			btn.setVisibility(View.GONE);
-		}
-		else if (isFrom.equalsIgnoreCase("time") && !isFrom.isEmpty()) 
-		{	
-			levelimageview.setVisibility(View.GONE);
+		} else if (isFrom.equalsIgnoreCase("time") && !isFrom.isEmpty()) {
+            levelimageview.setVisibility(View.GONE);
 			levelVsTimeImageview.setVisibility(View.VISIBLE);
 
 			RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
@@ -116,8 +117,8 @@ public class StarOrOverActivity extends Activity {
 		} else {
 			int nbCorrect;
 			int nbFalse;
-			 
-			if (isFrom.equalsIgnoreCase("quran") && !isFrom.isEmpty()) {
+
+            if (isFrom.equalsIgnoreCase("quran") && !isFrom.isEmpty()) {
 				layoutInfoGame.setVisibility(View.VISIBLE);
 				nbCorrect = settings.getInt("CorrectQQuarant", 0);
 				nbFalse = settings.getInt("FalseQQuran", 0);
@@ -157,8 +158,8 @@ public class StarOrOverActivity extends Activity {
 	public void PlayAds()
 	{
 	}
-	
-	public void InitLevelBackground(int pos, String from) {
+
+    public void InitLevelBackground(int pos, String from) {
 		if (Level > 0) {
             ImageViewLevel1.setImageResource(R.drawable.level);
             ImageViewVsTimeLevel1.setImageResource(R.drawable.level);

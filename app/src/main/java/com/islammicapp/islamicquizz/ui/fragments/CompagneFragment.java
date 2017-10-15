@@ -18,7 +18,7 @@ import com.islammicapp.islamicquizz.beans.Compagne;
 import com.islammicapp.islamicquizz.beans.GameLevel;
 import com.islammicapp.islamicquizz.beans.GameType;
 import com.islammicapp.islamicquizz.beans.QuestionReponse;
-import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
+import com.islammicapp.islamicquizz.utils.Constants;
 
 import java.util.List;
 
@@ -47,7 +47,7 @@ public class CompagneFragment extends Fragment implements View.OnClickListener {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         settings = getActivity().getSharedPreferences(
-                HomeActivity.PREFS_NAME, 0);
+                Constants.PREFS_NAME, 0);
         Compagne compagne = new Compagne();
         CurrentGameLevel = compagne.GetLevel(CurrentLevel);
         ListeQ = CurrentGameLevel.getListeQuestion();
@@ -59,8 +59,8 @@ public class CompagneFragment extends Fragment implements View.OnClickListener {
     private void InitWidget() {
         isSoundOn = settings.getBoolean("silentMode", true);
         isSoundEffect = settings.getBoolean(
-                HomeActivity.SOUND_EFFECT, true);
-        isVibration = settings.getBoolean(HomeActivity.VIBRATION,
+                Constants.SOUND_EFFECT, true);
+        isVibration = settings.getBoolean(Constants.VIBRATION,
                 true);
         progressLayout = (ProgressLayout) v.findViewById(R.id.progressLayout);
         btnOpt1 = (Button) v.findViewById(R.id.btnOpt1);

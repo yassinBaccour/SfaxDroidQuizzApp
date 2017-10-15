@@ -13,7 +13,7 @@ import android.widget.TextView;
 
 import com.islammicapp.islamicquizz.Listener;
 import com.islammicapp.islamicquizz.R;
-import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
+import com.islammicapp.islamicquizz.utils.Constants;
 
 public class NormalGameFinishedDialogFragment extends Fragment implements OnClickListener {
 
@@ -40,8 +40,8 @@ public class NormalGameFinishedDialogFragment extends Fragment implements OnClic
 	public View onCreateView(LayoutInflater inflater, ViewGroup container,
 		Bundle savedInstanceState) {
         getActivity().findViewById(R.id.linearLayout1).setVisibility(View.GONE);
-        settings = getActivity().getSharedPreferences(HomeActivity.PREFS_NAME, 0);
-		mListener.SetButtonDesactived(true);
+        settings = getActivity().getSharedPreferences(Constants.PREFS_NAME, 0);
+        mListener.SetButtonDesactived(true);
 		view = inflater.inflate(R.layout.fragment_finished_dialog, container, false);
 
         txtLevelHeading = (TextView)view.findViewById(R.id.txtLevelHeading);
@@ -52,12 +52,12 @@ public class NormalGameFinishedDialogFragment extends Fragment implements OnClic
         textViewNextLevel2= (TextView)view.findViewById(R.id.textViewNextLevel2);
 
         imageView.setOnClickListener(this);
-        int totalScore = settings.getInt(HomeActivity.TOTAL_SCORE, 0);
+        int totalScore = settings.getInt(Constants.TOTAL_SCORE, 0);
         txtLevelScore.setText(totalScore + " نقطة ");
-        lastLevelScore = settings.getInt(HomeActivity.LAST_LEVEL_SCORE, 0);
+        lastLevelScore = settings.getInt(Constants.LAST_LEVEL_SCORE, 0);
         txtLevelTotalScore.setText(lastLevelScore + " نقطة ");
-        boolean islevelcomplted = settings.getBoolean(HomeActivity.IS_LAST_LEVEL_COMPLETED, false);
-        levelNo = settings.getInt(HomeActivity.LEVEL_COMPLETED, 1);
+        boolean islevelcomplted = settings.getBoolean(Constants.IS_LAST_LEVEL_COMPLETED, false);
+        levelNo = settings.getInt(Constants.LEVEL_COMPLETED, 1);
         if(islevelcomplted){
             levelNo--;
             txtLevelHeading.setText("  " + getActivity().getResources().getString(R.string.finished));
@@ -68,8 +68,8 @@ public class NormalGameFinishedDialogFragment extends Fragment implements OnClic
             textViewNextLevel1.setVisibility(View.GONE);
             textViewNextLevel2.setVisibility(View.GONE);
         }
-		settings = getActivity().getSharedPreferences(HomeActivity.PREFS_NAME, 0);
-		return view;
+        settings = getActivity().getSharedPreferences(Constants.PREFS_NAME, 0);
+        return view;
 	}
 
 	public void onClick(View v) {

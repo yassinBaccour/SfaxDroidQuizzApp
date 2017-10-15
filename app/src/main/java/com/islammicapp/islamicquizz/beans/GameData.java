@@ -1,6 +1,8 @@
 package com.islammicapp.islamicquizz.beans;
+
 import android.content.SharedPreferences;
-import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
+
+import com.islammicapp.islamicquizz.utils.Constants;
 
 public class GameData {
 	private int totalScore;
@@ -10,12 +12,12 @@ public class GameData {
 	private int countHowManyRightAnswareQuestion;
 	
 	public GameData(SharedPreferences settings){
-		levelCompleted = settings.getInt(HomeActivity.LEVEL_COMPLETED, 1);
-		totalScore =  settings.getInt(HomeActivity.TOTAL_SCORE, 0);
-		countHowManyTimePlay = settings.getInt(HomeActivity.HOW_MANY_TIMES_PLAY_QUIZ, 0);
-		countHowManyQuestionCompleted = settings.getInt(HomeActivity.COUNT_QUESTION_COMPLETED, 0);
-		countHowManyRightAnswareQuestion = settings.getInt(HomeActivity.COUNT_RIGHT_ANSWARE_QUESTIONS, 0);
-	}
+        levelCompleted = settings.getInt(Constants.LEVEL_COMPLETED, 1);
+        totalScore = settings.getInt(Constants.TOTAL_SCORE, 0);
+        countHowManyTimePlay = settings.getInt(Constants.HOW_MANY_TIMES_PLAY_QUIZ, 0);
+        countHowManyQuestionCompleted = settings.getInt(Constants.COUNT_QUESTION_COMPLETED, 0);
+        countHowManyRightAnswareQuestion = settings.getInt(Constants.COUNT_RIGHT_ANSWARE_QUESTIONS, 0);
+    }
 	
 	public GameData(GameData gameData) {
 		levelCompleted = gameData.getLevelCompleted();
@@ -38,12 +40,12 @@ public class GameData {
 
 	public void saveDataLocal(SharedPreferences settings){
 		SharedPreferences.Editor editor = settings.edit();
-		editor.putInt(HomeActivity.LEVEL_COMPLETED,getLevelCompleted());
-		editor.putInt(HomeActivity.TOTAL_SCORE, getTotalScore());
-		editor.putInt(HomeActivity.HOW_MANY_TIMES_PLAY_QUIZ,getCountHowManyTimePlay());
-		editor.putInt(HomeActivity.COUNT_QUESTION_COMPLETED,getCountHowManyQuestionCompleted());
-		editor.putInt(HomeActivity.COUNT_RIGHT_ANSWARE_QUESTIONS,getCountHowManyRightAnswareQuestion());
-		editor.commit();
+        editor.putInt(Constants.LEVEL_COMPLETED, getLevelCompleted());
+        editor.putInt(Constants.TOTAL_SCORE, getTotalScore());
+        editor.putInt(Constants.HOW_MANY_TIMES_PLAY_QUIZ, getCountHowManyTimePlay());
+        editor.putInt(Constants.COUNT_QUESTION_COMPLETED, getCountHowManyQuestionCompleted());
+        editor.putInt(Constants.COUNT_RIGHT_ANSWARE_QUESTIONS, getCountHowManyRightAnswareQuestion());
+        editor.commit();
 	}
 
     /** Returns a clone of this SaveGame object. */

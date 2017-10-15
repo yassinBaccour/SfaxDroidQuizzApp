@@ -4,31 +4,28 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
-import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.os.Vibrator;
-import android.support.v4.app.Fragment;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ListView;
 import android.widget.TextView;
 
 import com.islammicapp.islamicquizz.Listener;
 import com.islammicapp.islamicquizz.ProgressWheel;
 import com.islammicapp.islamicquizz.R;
+import com.islammicapp.islamicquizz.base.SimpleFragment;
 import com.islammicapp.islamicquizz.beans.GameType;
 import com.islammicapp.islamicquizz.beans.QuestionReponse;
 import com.islammicapp.islamicquizz.beans.ViewModel;
 import com.islammicapp.islamicquizz.beans.WithTimer;
-import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
 import com.islammicapp.islamicquizz.ui.adapters.AdapterTrueFalseGame;
+import com.islammicapp.islamicquizz.utils.Constants;
 
 import java.util.ArrayList;
 
 import de.keyboardsurfer.android.widget.crouton.Crouton;
 
-public class VsIsTrueOrFalseFragment extends Fragment {
+public class VsIsTrueOrFalseFragment extends SimpleFragment {
 
 	private TextView textViewCorrectQ, textViewRestQ;
     private int NBcorrectQ = 0;
@@ -46,7 +43,6 @@ public class VsIsTrueOrFalseFragment extends Fragment {
     private boolean isSoundEffect;
 	private boolean isVibration;
     private int nbCorrectQuestionToWinTrueFalse = 100;
-    private View view;
     private Listener mListener = null;
 
 	@Override
@@ -55,27 +51,28 @@ public class VsIsTrueOrFalseFragment extends Fragment {
 		super.onDestroyView();
 	}
 
+	@Override
+	protected int getLayoutId() {
+		return R.layout.fragment_is_true_or_false;
+	}
+
+	@Override
+	protected void initEventAndData() {
+		mListener.SetButtonDesactived(true);
+		settings = getActivity().getSharedPreferences(Constants.PREFS_NAME, 0);
+		timer = new MyCount(120000, 1000);
+		InitWidget(mView);
+		InitSoundAndVibes();
+		ChargementAvecPosition();
+	}
+
 	public void setListener(Listener l) {
 		mListener = l;
 	}
 
-	@Override
-	public View onCreateView(LayoutInflater inflater, ViewGroup container,
-							 Bundle savedInstanceState) {
-		super.onCreate(savedInstanceState);
-		mListener.SetButtonDesactived(true);
-		view = inflater.inflate(R.layout.fragment_is_true_or_false, container, false);
-		settings = getActivity().getSharedPreferences(HomeActivity.PREFS_NAME, 0);
-		timer = new MyCount(120000, 1000);
-		InitWidget(view);
-		InitSoundAndVibes();
-		ChargementAvecPosition();
-		return view;
-	}
-
 	public void InitSoundAndVibes() {
-		isSoundEffect = settings.getBoolean(HomeActivity.SOUND_EFFECT, true);
-		isVibration = settings.getBoolean(HomeActivity.VIBRATION, true);
+		isSoundEffect = settings.getBoolean(Constants.SOUND_EFFECT, true);
+		isVibration = settings.getBoolean(Constants.VIBRATION, true);
 		if (isSoundEffect) {
 			meng = (AudioManager) getActivity().getSystemService(Context.AUDIO_SERVICE);
 			volume = meng.getStreamVolume(AudioManager.STREAM_NOTIFICATION);

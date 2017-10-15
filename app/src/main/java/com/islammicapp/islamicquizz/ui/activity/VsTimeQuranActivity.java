@@ -1,6 +1,5 @@
 package com.islammicapp.islamicquizz.ui.activity;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -20,6 +19,7 @@ import android.widget.TextView;
 
 import com.islammicapp.islamicquizz.ProgressWheel;
 import com.islammicapp.islamicquizz.R;
+import com.islammicapp.islamicquizz.base.SimpleActivity;
 import com.islammicapp.islamicquizz.beans.GameType;
 import com.islammicapp.islamicquizz.beans.QuestionReponse;
 import com.islammicapp.islamicquizz.beans.ViewModel;
@@ -31,8 +31,8 @@ import java.util.ArrayList;
 
 import de.keyboardsurfer.android.widget.crouton.Crouton;
 
-public class VsTimeQuranActivity extends Activity {
-	private int nbImage = 0;
+public class VsTimeQuranActivity extends SimpleActivity {
+    private int nbImage = 0;
 	private TextView textViewFalseQ, textViewCorrectQ, textViewRestQ;
 	private ProgressWheel processRound;
 	private AdapterListeQuestionOffline adapterOffline;
@@ -53,11 +53,13 @@ public class VsTimeQuranActivity extends Activity {
 	private Vibrator myVib;
 
 	@Override
-	public void onCreate(Bundle savedInstanceState) {
-		requestWindowFeature(Window.FEATURE_INDETERMINATE_PROGRESS);
-		super.onCreate(savedInstanceState);
-		setContentView(R.layout.activity_quran);
-		InitWidget();
+    protected int getLayout() {
+        return R.layout.activity_quran;
+    }
+
+    @Override
+    protected void initEventAndData() {
+        InitWidget();
 		settings = getSharedPreferences(Constants.preferenceName, 0);
 		timer = new MyCount(120000, 1000);
 		if (settings.getInt(Constants.settingKeyIsScoreSeven, 0) == 1) {
@@ -90,12 +92,18 @@ public class VsTimeQuranActivity extends Activity {
 		} else {
 			ChargementAvecPositionOffline(niveau);
 		}
-	}
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        requestWindowFeature(Window.FEATURE_INDETERMINATE_PROGRESS);
+        super.onCreate(savedInstanceState);
+    }
 	
 	public void InitSoundAndVibes() {
-		isSoundEffect = settings.getBoolean(HomeActivity.SOUND_EFFECT, true);
-		isVibration = settings.getBoolean(HomeActivity.VIBRATION, true);
-		if (isSoundEffect) {
+        isSoundEffect = settings.getBoolean(Constants.SOUND_EFFECT, true);
+        isVibration = settings.getBoolean(Constants.VIBRATION, true);
+        if (isSoundEffect) {
 			meng = (AudioManager) this.getSystemService(Context.AUDIO_SERVICE);
 			volume = meng.getStreamVolume(AudioManager.STREAM_NOTIFICATION);
 			wrongeAnsware = MediaPlayer.create(this, R.raw.wronge_ans);

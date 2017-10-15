@@ -21,6 +21,7 @@ import android.widget.TextView;
 
 import com.islammicapp.islamicquizz.ProgressWheel;
 import com.islammicapp.islamicquizz.R;
+import com.islammicapp.islamicquizz.base.SimpleActivity;
 import com.islammicapp.islamicquizz.beans.PlayQuizQuestion;
 import com.islammicapp.islamicquizz.beans.QuestionHandler;
 import com.islammicapp.islamicquizz.utils.Constants;
@@ -29,7 +30,7 @@ import java.util.List;
 
 import de.keyboardsurfer.android.widget.crouton.Crouton;
 
-public class VsTimeQuizActivity extends Activity implements OnClickListener {
+public class VsTimeQuizActivity extends SimpleActivity implements OnClickListener {
 
 	private final Handler mHandler = new Handler();
 	private Button btnQ1, btnQ2, btnQ3, btnQ4;
@@ -67,10 +68,14 @@ public class VsTimeQuizActivity extends Activity implements OnClickListener {
 	private boolean isSoundEffect;
 	private boolean isVibration;
 
+
 	@Override
-	protected void onCreate(Bundle savedInstanceState) {
-		super.onCreate(savedInstanceState);
-		setContentView(R.layout.activity_vs_time);
+	protected int getLayout() {
+		return R.layout.activity_vs_time;
+	}
+
+	@Override
+	protected void initEventAndData() {
 		ac = this;
 		InitWidget();
 		InitSharedPref();
@@ -89,12 +94,11 @@ public class VsTimeQuizActivity extends Activity implements OnClickListener {
 		questionHandler = new QuestionHandler(getPackageName());
 		getAllGameQuestion = questionHandler.getAllGameQuestion();
 
-
-
 		NextQuestion();
 		InitSoundAndVibes();
 		StartTimer();
 	}
+
 
 	public void RemoveToast()
 	{
@@ -141,8 +145,8 @@ public class VsTimeQuizActivity extends Activity implements OnClickListener {
 	}
 	
 	public void InitSoundAndVibes() {
-		isSoundEffect = settings.getBoolean(HomeActivity.SOUND_EFFECT, true);
-		isVibration = settings.getBoolean(HomeActivity.VIBRATION, true);
+		isSoundEffect = settings.getBoolean(Constants.SOUND_EFFECT, true);
+		isVibration = settings.getBoolean(Constants.VIBRATION, true);
 		if (isSoundEffect) {
 			meng = (AudioManager) this.getSystemService(Context.AUDIO_SERVICE);
 			volume = meng.getStreamVolume(AudioManager.STREAM_NOTIFICATION);
