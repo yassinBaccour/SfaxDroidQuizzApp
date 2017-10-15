@@ -12,7 +12,6 @@ public class PlayQuizQuestion {
         this.question = question;
     }
 
-
     public String getQuestion() {
         return question;
     }
@@ -20,7 +19,6 @@ public class PlayQuizQuestion {
     public boolean addOption(String option) {
         return this.options.add(option);
     }
-
 
     public ArrayList<String> getOptions() {
         return options;

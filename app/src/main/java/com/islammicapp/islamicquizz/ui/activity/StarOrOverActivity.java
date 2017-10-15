@@ -6,8 +6,8 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.View.OnClickListener;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -20,18 +20,18 @@ import com.islammicapp.islamicquizz.utils.Constants;
 import de.keyboardsurfer.android.widget.crouton.Crouton;
 
 public class StarOrOverActivity extends Activity {
-	String isOver = "";
-	String isFrom = "";
+	private String isOver = "";
+	private String isFrom = "";
 	private TextView textViewFalseQ, textViewCorrectQ, textViewLevel;
 	private SharedPreferences settings;
-	LinearLayout layoutInfoGame, levelimageview, levelVsTimeImageview;
-	ImageView ImageViewLevel1, ImageViewLevel2, ImageViewLevel3,
+	private LinearLayout layoutInfoGame, levelimageview, levelVsTimeImageview;
+	private ImageView ImageViewLevel1, ImageViewLevel2, ImageViewLevel3,
 	ImageViewLevel4, ImageViewLevel5, ImageViewLevel6, ImageViewLevel7, ImageViewLevelWin, imagephone;
+	private ImageView ImageViewVsTimeLevel1, ImageViewVsTimeLevel2, ImageViewVsTimeLevel3, ImageViewVsTimeLevel4, ImageViewVsTimeLevel5, ImageViewVsTimeLevel6;
+	private int Level;
+	private int levelToOpen = 0;
+	private Button btn;
 
-	ImageView ImageViewVsTimeLevel1, ImageViewVsTimeLevel2, ImageViewVsTimeLevel3, ImageViewVsTimeLevel4, ImageViewVsTimeLevel5, ImageViewVsTimeLevel6;
-	int Level;
-	public int levelToOpen = 0;
-	Button btn;
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -346,14 +346,45 @@ public class StarOrOverActivity extends Activity {
 			}
 		});
 
+		ImageViewLevel7.setOnClickListener(new OnClickListener() {
 
-        ImageViewVsTimeLevel1.setOnClickListener(new OnClickListener() {
-            @Override
+			@Override
+			public void onClick(View v) {
+				if (Level > 6) {
+					levelToOpen = 7;
+
+					OpenActivityToPlayWithLevel();
+
+				} else {
+					RemoveToast();
+					ShowInfoToast(getString(R.string.levelclosed));
+				}
+			}
+		});
+
+
+		ImageViewLevelWin.setOnClickListener(new OnClickListener() {
+			@Override
             public void onClick(View v) {
-                levelToOpen = 1;
-                OpenActivityToPlayWithLevel();
-            }
+				if (Level > 7) {
+					levelToOpen = 8;
+
+					OpenActivityToPlayWithLevel();
+
+				} else {
+					RemoveToast();
+					ShowInfoToast(getString(R.string.levelclosed));
+				}
+			}
         });
+
+		ImageViewVsTimeLevel1.setOnClickListener(new OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				levelToOpen = 1;
+				OpenActivityToPlayWithLevel();
+			}
+		});
 
         ImageViewVsTimeLevel2.setOnClickListener(new OnClickListener() {
             @Override

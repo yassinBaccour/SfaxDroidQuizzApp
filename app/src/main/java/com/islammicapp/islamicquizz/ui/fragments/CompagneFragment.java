@@ -13,12 +13,12 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 
-import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
 import com.islammicapp.islamicquizz.R;
 import com.islammicapp.islamicquizz.beans.Compagne;
 import com.islammicapp.islamicquizz.beans.GameLevel;
 import com.islammicapp.islamicquizz.beans.GameType;
 import com.islammicapp.islamicquizz.beans.QuestionReponse;
+import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
 
 import java.util.List;
 
@@ -28,19 +28,21 @@ import co.mobiwise.library.ProgressLayout;
  * Created by yassin baccour on 26/07/2016.
  */
 public class CompagneFragment extends Fragment implements View.OnClickListener {
+
     private View v;
-    boolean isSoundOn = false;
+    private boolean isSoundOn = false;
     private SharedPreferences settings;
     private boolean isSoundEffect;
     private boolean isVibration;
     private MediaPlayer rightAnsware, wrongeAnsware;
     private TextView txtQuestion;
-    ProgressLayout progressLayout;
+    private ProgressLayout progressLayout;
     private Button btnOpt1, btnOpt2, btnOpt3, btnOpt4;
-    public int CurrentLevel = 1;
-    GameLevel CurrentGameLevel;
-    List<QuestionReponse> ListeQ;
-    public int CurrentQuestion = 1;
+    private int CurrentLevel = 1;
+    private GameLevel CurrentGameLevel;
+    private List<QuestionReponse> ListeQ;
+    private int CurrentQuestion = 1;
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {

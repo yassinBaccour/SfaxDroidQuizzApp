@@ -1,7 +1,5 @@
 package com.islammicapp.islamicquizz.ui.activity;
 
-import java.util.List;
-
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -23,37 +21,49 @@ import android.widget.TextView;
 
 import com.islammicapp.islamicquizz.ProgressWheel;
 import com.islammicapp.islamicquizz.R;
-import com.islammicapp.islamicquizz.beans.QuestionHandler;
 import com.islammicapp.islamicquizz.beans.PlayQuizQuestion;
+import com.islammicapp.islamicquizz.beans.QuestionHandler;
 import com.islammicapp.islamicquizz.utils.Constants;
+
+import java.util.List;
 
 import de.keyboardsurfer.android.widget.crouton.Crouton;
 
 public class VsTimeQuizActivity extends Activity implements OnClickListener {
 
+	private final Handler mHandler = new Handler();
 	private Button btnQ1, btnQ2, btnQ3, btnQ4;
 	private TextView txtQuestion, txtQuestionNO, textViewFalseQ,
 			textViewCorrectQ, textViewRestQ;
 	private int currentQuestion = 0;
 	private QuestionHandler questionHandler;
-	List<PlayQuizQuestion> getAllGameQuestion;
-	public int NBFalseQ = 0;
-	public int NbRestFalseQ = 10;
-	ProgressWheel pw;
-	public int nbImage = 0;
-	public int nbCorrectEncien;
-	public Activity ac;
-	SharedPreferences settings;
-	ImageView imageViewCinquente, imageViewJoker, imageViewLifePlus,
+	private List<PlayQuizQuestion> getAllGameQuestion;
+	private int NBFalseQ = 0;
+	private int NbRestFalseQ = 10;
+	private ProgressWheel pw;
+	private int nbImage = 0;
+	private int nbCorrectEncien;
+	private Activity ac;
+	private SharedPreferences settings;
+	private ImageView imageViewCinquente, imageViewJoker, imageViewLifePlus,
 			imageViewJokerTime;
-	public int niveau;
-	public int nbCorrectQuestionPerLevel = 0;
-	private final Handler mHandler = new Handler();
-	public MyCount timer;
+	private int niveau;
+	private int nbCorrectQuestionPerLevel = 0;
+	private MyCount timer;
+	private final Runnable mUpdateUITimerTask = new Runnable() {
+		public void run() {
+			btnQ1.setBackgroundResource(R.drawable.button_blue);
+			btnQ2.setBackgroundResource(R.drawable.button_blue);
+			btnQ3.setBackgroundResource(R.drawable.button_blue);
+			btnQ4.setBackgroundResource(R.drawable.button_blue);
+			SetButtonClickable(true);
+			NextAndReset();
+		}
+	};
 	private MediaPlayer rightAnsware, wrongeAnsware;
-	AudioManager meng;
-	int volume;
-	Vibrator myVib;
+	private AudioManager meng;
+	private int volume;
+	private Vibrator myVib;
 	private boolean isSoundEffect;
 	private boolean isVibration;
 
@@ -143,11 +153,11 @@ public class VsTimeQuizActivity extends Activity implements OnClickListener {
 			myVib = (Vibrator) this.getSystemService(this.VIBRATOR_SERVICE);
 		}
 	}
-	
+
 	public void playWrongSound() {
 		if (isSoundEffect && volume != 0 && wrongeAnsware != null)
 					wrongeAnsware.start();
-		if (isVibration) 
+		if (isVibration)
 			myVib.vibrate(200);
 	}
 
@@ -328,7 +338,7 @@ public class VsTimeQuizActivity extends Activity implements OnClickListener {
 		edit.putInt("NiveauVsTime", level);
 		edit.commit();
 	}
-	
+
 	public void ShowJokerToast(String txt) {
 		LayoutInflater inflater = getLayoutInflater();
 		View layout = inflater.inflate(R.layout.toast_joker,
@@ -404,17 +414,6 @@ public class VsTimeQuizActivity extends Activity implements OnClickListener {
 		else
 			return null;
 	}
-
-	private final Runnable mUpdateUITimerTask = new Runnable() {
-		public void run() {
-			btnQ1.setBackgroundResource(R.drawable.button_blue);
-			btnQ2.setBackgroundResource(R.drawable.button_blue);
-			btnQ3.setBackgroundResource(R.drawable.button_blue);
-			btnQ4.setBackgroundResource(R.drawable.button_blue);
-			SetButtonClickable(true);
-			NextAndReset();
-		}
-	};
 
 	@Override
 	public void onClick(View v) {
@@ -654,6 +653,18 @@ public class VsTimeQuizActivity extends Activity implements OnClickListener {
 		super.onDestroy();
 	}
 
+	public void Gameover() {
+		timer.start();
+		timer.cancel();
+		timer = null;
+		Intent quranintent = new Intent(getApplicationContext(),
+				StarOrOverActivity.class);
+		quranintent.putExtra("isOver", "over");
+		quranintent.putExtra("isFrom", "time");
+		startActivity(quranintent);
+		finish();
+	}
+
 	public class MyCount extends CountDownTimer {
 		public MyCount(long millisInFuture, long countDownInterval) {
 			super(millisInFuture, countDownInterval);
@@ -669,7 +680,7 @@ public class VsTimeQuizActivity extends Activity implements OnClickListener {
 		@Override
 		public void onTick(long millisUntilFinished) {
 			nbImage++;
-			if (millisUntilFinished < 2000) { 
+			if (millisUntilFinished < 2000) {
 				pw.setTextColor(getResources().getColor(R.color.pwniv4));
 				pw.setText("هياااااااا");
 			}
@@ -686,20 +697,8 @@ public class VsTimeQuizActivity extends Activity implements OnClickListener {
 				pw.setText("إسرع");
 			}
 			long roundedPorgress = Math.round(((float) nbImage * 1.5));
-			pw.setProgress((int)roundedPorgress);	
+			pw.setProgress((int) roundedPorgress);
 		}
-	}
-
-	public void Gameover() {
-		timer.start();
-		timer.cancel();
-		timer = null;
-		Intent quranintent = new Intent(getApplicationContext(),
-				StarOrOverActivity.class);
-		quranintent.putExtra("isOver", "over");
-		quranintent.putExtra("isFrom", "time");
-		startActivity(quranintent);
-		finish();
 	}
 
 }

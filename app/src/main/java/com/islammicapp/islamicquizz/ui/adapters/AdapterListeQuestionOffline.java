@@ -12,16 +12,16 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import com.islammicapp.islamicquizz.R;
-import com.islammicapp.islamicquizz.ui.activity.VsTimeQuranActivity;
 import com.islammicapp.islamicquizz.beans.QuestionReponse;
+import com.islammicapp.islamicquizz.ui.activity.VsTimeQuranActivity;
 
 import java.util.ArrayList;
 
 public class AdapterListeQuestionOffline extends ArrayAdapter<QuestionReponse> {
+	private final Handler mHandler = new Handler();
 	private Context appContext = null;
 	private LayoutInflater layoutInflater;
-	private final Handler mHandler = new Handler();
-	ArrayList<QuestionReponse> objects = new ArrayList<QuestionReponse>();
+	private ArrayList<QuestionReponse> objects = new ArrayList<QuestionReponse>();
 
 	public AdapterListeQuestionOffline(Context context, int resource,
 									   ArrayList<QuestionReponse> objects) {
@@ -132,9 +132,9 @@ public class AdapterListeQuestionOffline extends ArrayAdapter<QuestionReponse> {
 
 	private class PopupClickListener implements OnClickListener {
 		String txt;
-		private QuestionReponse call;
 		Button btn;
 		Button BtnCorrect;
+		private QuestionReponse call;
 
 		public PopupClickListener(QuestionReponse call, String txt, Button btn, Button BtnCorrect) {
 			this.call = call;

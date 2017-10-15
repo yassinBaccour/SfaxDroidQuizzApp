@@ -1,4 +1,4 @@
-package com.islammicapp.islamicquizz.beans;
+package com.islammicapp.islamicquizz.utils;
 
 import android.content.Context;
 import android.content.SharedPreferences;

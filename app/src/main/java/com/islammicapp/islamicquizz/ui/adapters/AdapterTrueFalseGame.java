@@ -1,7 +1,5 @@
 package com.islammicapp.islamicquizz.ui.adapters;
 
-import java.util.ArrayList;
-
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Handler;
@@ -14,20 +12,23 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
 import com.islammicapp.islamicquizz.R;
-import com.parse.ParseObject;
+import com.islammicapp.islamicquizz.beans.QuestionReponse;
+import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
+
+import java.util.ArrayList;
 
 @SuppressLint("ResourceAsColor")
-public class AdapterTrueFalseGame extends ArrayAdapter<ParseObject> {
-	private Context appContext = null;
+public class AdapterTrueFalseGame extends ArrayAdapter<QuestionReponse> {
+
+    private final Handler mHandler = new Handler();
+    private Context appContext = null;
 	private LayoutInflater layoutInflater;
-	private final Handler mHandler = new Handler();
-	ArrayList<ParseObject> objects = new ArrayList<ParseObject>();
+    private ArrayList<QuestionReponse> objects = new ArrayList<>();
 
 	public AdapterTrueFalseGame(Context context, int resource,
-								ArrayList<ParseObject> objects) {
-		super(context, resource, objects);
+                                ArrayList<QuestionReponse> objects) {
+        super(context, resource, objects);
 		this.appContext = context;
 		this.layoutInflater = (LayoutInflater) this.appContext
 				.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
@@ -37,8 +38,8 @@ public class AdapterTrueFalseGame extends ArrayAdapter<ParseObject> {
 	@Override
 	public View getView(int position, View convertView, ViewGroup parent) {
 		ViewHolder viewHolder;
-		final ParseObject tempItemList = getItem(position);
-		if (convertView == null) {
+        final QuestionReponse tempItemList = getItem(position);
+        if (convertView == null) {
 			convertView = layoutInflater.inflate(R.layout.colonne_true_false,
 					parent, false);
 			viewHolder = new ViewHolder();
@@ -54,8 +55,8 @@ public class AdapterTrueFalseGame extends ArrayAdapter<ParseObject> {
 		} else {
 			viewHolder = (ViewHolder) convertView.getTag();
 		}
-		viewHolder.question.setText(tempItemList.getString("question"));
-		viewHolder.btnTrue.setBackgroundResource(R.drawable.button_true);
+        viewHolder.question.setText(tempItemList.getQuestion());
+        viewHolder.btnTrue.setBackgroundResource(R.drawable.button_true);
 		viewHolder.btnFalse.setBackgroundResource(R.drawable.button_false);
 		viewHolder.btnTrue.setOnClickListener(new PopupClickListener(
 				tempItemList, "true", viewHolder.lt));
@@ -72,11 +73,11 @@ public class AdapterTrueFalseGame extends ArrayAdapter<ParseObject> {
 	}
 
 	public class MyRunnable implements Runnable {
-		private ParseObject data;
-		private LinearLayout containerButton;
+        private QuestionReponse data;
+        private LinearLayout containerButton;
 
-		public MyRunnable(ParseObject _data, LinearLayout _qBtn) {
-			this.data = _data;
+        public MyRunnable(QuestionReponse _data, LinearLayout _qBtn) {
+            this.data = _data;
 			this.containerButton = _qBtn;
 		}
 
@@ -89,11 +90,11 @@ public class AdapterTrueFalseGame extends ArrayAdapter<ParseObject> {
 
 	private class PopupClickListener implements OnClickListener {
 		String txt;
-		private ParseObject call;
 		LinearLayout LayoutContainer;
+        private QuestionReponse call;
 
-		public PopupClickListener(ParseObject call, String txt,
-				LinearLayout BtnCorrect) {
+        public PopupClickListener(QuestionReponse call, String txt,
+                                  LinearLayout BtnCorrect) {
 			this.call = call;
 			this.txt = txt;
 			this.LayoutContainer = BtnCorrect;
@@ -103,8 +104,8 @@ public class AdapterTrueFalseGame extends ArrayAdapter<ParseObject> {
 		@Override
 		public void onClick(View view) {
 			MyRunnable obj;
-			if (!this.call.getString("reponse").replace("\n", "").trim().
-					equalsIgnoreCase(txt.replace("\n", "").trim())) {
+            if (!this.call.getReponseCorrecte().replace("\n", "").trim().
+                    equalsIgnoreCase(txt.replace("\n", "").trim())) {
 				((HomeActivity) appContext).SetFalse();
 				obj = new MyRunnable(this.call, this.LayoutContainer);
 			} else {

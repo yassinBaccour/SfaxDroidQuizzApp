@@ -1,14 +1,13 @@
 package com.islammicapp.islamicquizz;
 
- 
-
-import com.islammicapp.islamicquizz.beans.FileUtils;
-import com.islammicapp.islamicquizz.beans.MyDevice;
-import com.islammicapp.islamicquizz.beans.ViewModel;
 
 import android.app.Application;
 import android.util.DisplayMetrics;
 import android.view.WindowManager;
+
+import com.islammicapp.islamicquizz.beans.ViewModel;
+import com.islammicapp.islamicquizz.utils.FileUtils;
+import com.islammicapp.islamicquizz.utils.MyDevice;
 
 public class IslamicQuizzApplication extends Application {
   public static int height = 0;

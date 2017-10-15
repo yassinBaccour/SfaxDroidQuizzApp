@@ -16,21 +16,24 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 
-import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
 import com.islammicapp.islamicquizz.Listener;
 import com.islammicapp.islamicquizz.R;
 import com.islammicapp.islamicquizz.beans.PlayQuizLevel;
+import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
 
 import java.util.ArrayList;
 import java.util.Collections;
 
 public class VsNormalGameFragment extends Fragment implements OnClickListener {
+
+    public static boolean inActivity = false;
+    private static int levelNo = 1;
+    private final Handler mHandler = new Handler();
     private SharedPreferences settings;
     private SharedPreferences.Editor editor;
     private boolean isSoundEffect;
     private boolean isVibration;
-    boolean isSoundOn = false;
-    private static int levelNo = 1;
+    private boolean isSoundOn = false;
     private int NO_OF_QUESTION = 10;
     private int totalScore = 0;
     private int score = 0;
@@ -38,14 +41,20 @@ public class VsNormalGameFragment extends Fragment implements OnClickListener {
     private int inCorrectQuestion = 0;
     private int quextionIndex = 0;
     private PlayQuizLevel level;
-    public static boolean inActivity = false;
     private Button btnOpt1, btnOpt2, btnOpt3, btnOpt4;
     private TextView txtQuestion, txtScore, txtLevel, quizImage, txtTrueQuestion, txtFalseQuestion;
     private MediaPlayer rightAnsware, wrongeAnsware;
-    private final Handler mHandler = new Handler();
     private View v;
-    Listener mListener = null;
-
+    private Listener mListener = null;
+    private final Runnable mUpdateUITimerTask = new Runnable() {
+        public void run() {
+            btnOpt1.setBackgroundResource(R.drawable.button_blue);
+            btnOpt2.setBackgroundResource(R.drawable.button_blue);
+            btnOpt3.setBackgroundResource(R.drawable.button_blue);
+            btnOpt4.setBackgroundResource(R.drawable.button_blue);
+            nextQuizQuestion();
+        }
+    };
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -226,16 +235,6 @@ public class VsNormalGameFragment extends Fragment implements OnClickListener {
         mHandler.postDelayed(mUpdateUITimerTask, 2 * 250);
         txtScore.setText("" + totalScore);
     }
-
-    private final Runnable mUpdateUITimerTask = new Runnable() {
-        public void run() {
-            btnOpt1.setBackgroundResource(R.drawable.button_blue);
-            btnOpt2.setBackgroundResource(R.drawable.button_blue);
-            btnOpt3.setBackgroundResource(R.drawable.button_blue);
-            btnOpt4.setBackgroundResource(R.drawable.button_blue);
-            nextQuizQuestion();
-        }
-    };
 
     private void AddScoreIfCorrect() {
         rightSound();

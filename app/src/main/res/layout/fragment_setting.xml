@@ -1,10 +1,9 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/CustomBox"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
     android:layout_margin="20dp"
-    style="@style/CustomBox"
-    android:orientation="vertical" >
+    android:orientation="vertical">
 
     <TextView
         android:id="@+id/textView1"
@@ -12,13 +11,13 @@
         android:layout_height="wrap_content"
         android:layout_alignLeft="@+id/relativeLayout1"
         android:layout_alignRight="@+id/relativeLayout1"
-        android:textColor="@color/white"
-        android:text="التعديلات"
-        android:gravity="center_horizontal"
         android:background="@color/ColorPrimaryDark"
-        android:paddingTop="5dp"
+        android:gravity="center_horizontal"
         android:paddingBottom="5dp"
-        android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:paddingTop="5dp"
+        android:text="التعديلات"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:textColor="@color/white" />
 
     <RelativeLayout
         android:id="@+id/relativeLayout1"
@@ -44,7 +43,6 @@
                 />
 
             <TextView
-                android:textColor="#2c3e50"
                 android:id="@+id/lblLastSubmitScoreDate"
                 style="@style/style_lbl_setting"
                 android:layout_width="wrap_content"
@@ -52,7 +50,8 @@
                 android:layout_alignParentRight="true"
                 android:layout_centerVertical="true"
                 android:layout_margin="5dp"
-                android:text="@string/sound_effect" />
+                android:text="@string/sound_effect"
+                android:textColor="#2c3e50" />
         </RelativeLayout>
 
         <RelativeLayout
@@ -74,7 +73,6 @@
               />
 
             <TextView
-                android:textColor="#2c3e50"
                 android:id="@+id/lblLastSubmitScoreDateqs"
                 style="@style/style_lbl_setting"
                 android:layout_width="wrap_content"
@@ -82,24 +80,8 @@
                 android:layout_alignParentRight="true"
                 android:layout_centerVertical="true"
                 android:layout_margin="5dp"
-                android:text="@string/vibration" />
+                android:text="@string/vibration"
+                android:textColor="#2c3e50" />
         </RelativeLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentLeft="true"
-            android:layout_below="@+id/layout_other"
-            android:orientation="vertical"
-            android:weightSum="1" >
-
-            <ImageView
-                android:id="@+id/imageViewQuraGame"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_quran_game" />
-
-        </LinearLayout>
     </RelativeLayout>
-
 </RelativeLayout>

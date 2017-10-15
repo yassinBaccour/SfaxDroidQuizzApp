@@ -1,17 +1,7 @@
 package com.islammicapp.islamicquizz.beans;
 
-import android.app.Activity;
-import android.util.Log;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Objects;
+import com.islammicapp.islamicquizz.utils.FileUtils;
+import com.islammicapp.islamicquizz.utils.MyDevice;
 
 /**
  * Created by yassin baccour on 28/12/2016.

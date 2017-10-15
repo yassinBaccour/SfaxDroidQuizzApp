@@ -11,20 +11,20 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
 import com.islammicapp.islamicquizz.Listener;
 import com.islammicapp.islamicquizz.R;
+import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
 
 public class NormalGameFinishedDialogFragment extends Fragment implements OnClickListener {
-	Listener mListener = null;
 
-	private View view;
-    public Activity c;
+    private Listener mListener = null;
+    private View view;
+    private Activity c;
     private ImageView imageView;
     private TextView txtLevelHeading, txtLevelScore,txtLevelTotalScore, textViewNextLevel1, textViewNextLevel2;
     private SharedPreferences settings;
-    int levelNo=1;
-    int lastLevelScore = 0;
+    private int levelNo = 1;
+    private int lastLevelScore = 0;
 
 	@Override
 	public void onDestroyView() {

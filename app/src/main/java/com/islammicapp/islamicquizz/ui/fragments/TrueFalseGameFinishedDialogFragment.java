@@ -1,6 +1,5 @@
 package com.islammicapp.islamicquizz.ui.fragments;
 
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.support.v4.app.Fragment;
@@ -11,15 +10,14 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
 import com.islammicapp.islamicquizz.Listener;
 import com.islammicapp.islamicquizz.R;
+import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
 
 public class TrueFalseGameFinishedDialogFragment extends Fragment implements OnClickListener {
-	Listener mListener = null;
 
-	private View view;
-    public Activity c;
+    private Listener mListener = null;
+    private View view;
     private ImageView imageView;
     private TextView txtLevelHeading, txtLevelScore,txtLevelTotalScore;
     private SharedPreferences settings;

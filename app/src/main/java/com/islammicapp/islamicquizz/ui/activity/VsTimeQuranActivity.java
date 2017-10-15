@@ -1,6 +1,5 @@
 package com.islammicapp.islamicquizz.ui.activity;
-import java.util.ArrayList;
-import java.util.List;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -21,47 +20,37 @@ import android.widget.TextView;
 
 import com.islammicapp.islamicquizz.ProgressWheel;
 import com.islammicapp.islamicquizz.R;
-import com.islammicapp.islamicquizz.ui.adapters.AdapterListeQuestion;
-import com.islammicapp.islamicquizz.ui.adapters.AdapterListeQuestionOffline;
 import com.islammicapp.islamicquizz.beans.GameType;
 import com.islammicapp.islamicquizz.beans.QuestionReponse;
 import com.islammicapp.islamicquizz.beans.ViewModel;
 import com.islammicapp.islamicquizz.beans.WithTimer;
+import com.islammicapp.islamicquizz.ui.adapters.AdapterListeQuestionOffline;
 import com.islammicapp.islamicquizz.utils.Constants;
-import com.parse.FindCallback;
-import com.parse.ParseException;
-import com.parse.ParseObject;
-import com.parse.ParseQuery;
-import com.parse.ParseUser;
+
+import java.util.ArrayList;
 
 import de.keyboardsurfer.android.widget.crouton.Crouton;
 
 public class VsTimeQuranActivity extends Activity {
-	public int nbImage = 0;
+	private int nbImage = 0;
 	private TextView textViewFalseQ, textViewCorrectQ, textViewRestQ;
-	public static ArrayList<ParseObject> listeQuestion;
-	ProgressWheel processRound;
-	public AdapterListeQuestion adapter;
-	public AdapterListeQuestionOffline adapterOffline;
-	public ListView maListViewPerso;
-	public Activity activity;
-	Activity ac;
-	public ImageView imageViewLevel, imageViewAchiv, imageViewCorrectAllGame;
-	public int NBcorrectQ = 0;
-	public int NBFalseQ = 0;
-	public int NbRestFalseQ = 5;
-	public int NbCorrectQAllGQuran = 0;
-	public int niveau;
-	SharedPreferences settings;
-	ParseQuery<ParseObject> lotsOfWins;
-	List<ParseQuery<ParseObject>> queries;
-	public Boolean IsWinOneLevel = false;
-	public MyCount timer;
+	private ProgressWheel processRound;
+	private AdapterListeQuestionOffline adapterOffline;
+	private ListView maListViewPerso;
+	private ImageView imageViewLevel, imageViewAchiv, imageViewCorrectAllGame;
+	private int NBcorrectQ = 0;
+	private int NBFalseQ = 0;
+	private int NbRestFalseQ = 5;
+	private int NbCorrectQAllGQuran = 0;
+	private int niveau;
+	private SharedPreferences settings;
+	private Boolean IsWinOneLevel = false;
+	private MyCount timer;
 	private boolean isSoundEffect, isVibration;
 	private MediaPlayer rightAnsware, wrongeAnsware;
-	AudioManager meng;
-	int volume;
-	Vibrator myVib;
+	private AudioManager meng;
+	private int volume;
+	private Vibrator myVib;
 
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
@@ -71,7 +60,6 @@ public class VsTimeQuranActivity extends Activity {
 		InitWidget();
 		settings = getSharedPreferences(Constants.preferenceName, 0);
 		timer = new MyCount(120000, 1000);
-		ac = this;
 		if (settings.getInt(Constants.settingKeyIsScoreSeven, 0) == 1) {
 			SharedPreferences.Editor edit = settings.edit();
 			edit.putInt(Constants.settingKeyIsScoreSeven, 3);
@@ -134,60 +122,16 @@ public class VsTimeQuranActivity extends Activity {
 		timer.start();
 	}
 
-	public void UpdateLevelToParseUser(int level, int score) {
-		ParseUser currentUser = ParseUser.getCurrentUser();
-		if (currentUser != null) {
-			currentUser.put("level", level);
-			currentUser.put("score", score);
-			currentUser.saveInBackground();
-		}
-	}
-
 	public void StopTimer() {
 		timer.start();
 		timer.cancel();
 		timer = null;
 	}
 
-	public void ChargementAvecPosition(int pos) {
-		SetLevelBackground(pos);
-		listeQuestion = new ArrayList<ParseObject>();
-		listeQuestion.clear();
-		lotsOfWins = ParseQuery.getQuery(Constants.parseTableQuizzz);
-		queries = new ArrayList<ParseQuery<ParseObject>>();
-		queries.add(lotsOfWins);
-		ParseQuery<ParseObject> mainQuery = ParseQuery.or(queries);
-		mainQuery.clearCachedResult();
-		mainQuery.whereEqualTo("Level", pos);
-		setProgressBarIndeterminateVisibility(true);
-		mainQuery.findInBackground(new FindCallback<ParseObject>() {
-			@Override
-			public void done(List<ParseObject> results, ParseException e) {
-				try {
-					if (results != null && results.size() > 0)
-					{
-					ArrayList<ParseObject> objects = new ArrayList<ParseObject>();
-					for (int i = 0; i < results.size(); i++) {
-						objects.add(results.get(i));
-					}
-					adapter = new AdapterListeQuestion(ac,
-							R.layout.colonne_quizz, objects);
-					maListViewPerso.setAdapter(adapter);
-					setProgressBarIndeterminateVisibility(false);
-					StartTimer();
-					}
-				} catch (Exception e1)
-				{
-				}
-			}
-		});
-	}
-
 	public void ChargementAvecPositionOffline(int pos)
 	{
-
 		SetLevelBackground(pos);
-		adapterOffline = new AdapterListeQuestionOffline(ac,
+		adapterOffline = new AdapterListeQuestionOffline(this,
 				R.layout.colonne_quizz, GetQuestionWithLevel(pos));
 		maListViewPerso.setAdapter(adapterOffline);
 		StartTimer();
@@ -195,7 +139,7 @@ public class VsTimeQuranActivity extends Activity {
 
 	public ArrayList<QuestionReponse> GetQuestionWithLevel(int pos)
 	{
-		ArrayList<QuestionReponse> LevelsQuestion = new ArrayList<QuestionReponse>();
+		ArrayList<QuestionReponse> LevelsQuestion = new ArrayList<>();
 		ArrayList<QuestionReponse> objects = ViewModel.Current.fileUtils.ParseJasonFile("quizzz.json", GameType.FourQuestion,
 				WithTimer.WITH_TIMER);
 		for (int i = 0; i < objects.size(); i++)
@@ -242,7 +186,6 @@ public class VsTimeQuranActivity extends Activity {
 		if (NBcorrectQ == 15) {
 			IsWinOneLevel = true;
 			niveau++;
-			UpdateLevelToParseUser(niveau, nbCorrectQuestionAllGame);
 			SaveLevelQuranToShared(niveau);
 			UnlockAchivmentNiveau(niveau);
 			UpdateQSharedPref();
@@ -626,45 +569,6 @@ public class VsTimeQuranActivity extends Activity {
 		super.onDestroy();
 	}
 
-	public class MyCount extends CountDownTimer {
-		public MyCount(long millisInFuture, long countDownInterval) {
-			super(millisInFuture, countDownInterval);
-		}
-
-		@Override
-		public void onFinish() {
-			UpdateQSharedPref();
-			StopTimer();
-			Gameover();
-		}
-
-		@Override
-		public void onTick(long millisUntilFinished) {
-			nbImage++;
-			if (millisUntilFinished < 2000) {
-				processRound.setTextColor(getResources().getColor(
-						R.color.pwniv4));
-				processRound.setText("هياااااااا");
-			}
-			if (millisUntilFinished > 50000 && millisUntilFinished < 60000) {
-				processRound.setTextColor(getResources().getColor(
-						R.color.pwniv3));
-				processRound.setText("هيا هيا");
-			}
-			if (millisUntilFinished > 60000 && millisUntilFinished < 90000) {
-				processRound.setTextColor(getResources().getColor(
-						R.color.pwniv2));
-				processRound.setText("خطر");
-			}
-			if (millisUntilFinished > 90000) {
-				processRound.setTextColor(getResources().getColor(
-						R.color.pwniv2));
-				processRound.setText("إسرع");
-			}
-			processRound.setProgress(nbImage * 3);
-		}
-	}
-
 	public void SetLevelBackground(int pos) {
 		switch (pos) {
 		case 1:
@@ -703,6 +607,45 @@ public class VsTimeQuranActivity extends Activity {
 		imageViewLevel = (ImageView) findViewById(R.id.imageViewLevel);
 		imageViewAchiv = (ImageView) findViewById(R.id.imageViewAchiv);
 		imageViewCorrectAllGame = (ImageView) findViewById(R.id.imageViewCorrectAllGame);
+	}
+
+	public class MyCount extends CountDownTimer {
+		public MyCount(long millisInFuture, long countDownInterval) {
+			super(millisInFuture, countDownInterval);
+		}
+
+		@Override
+		public void onFinish() {
+			UpdateQSharedPref();
+			StopTimer();
+			Gameover();
+		}
+
+		@Override
+		public void onTick(long millisUntilFinished) {
+			nbImage++;
+			if (millisUntilFinished < 2000) {
+				processRound.setTextColor(getResources().getColor(
+						R.color.pwniv4));
+				processRound.setText("هياااااااا");
+			}
+			if (millisUntilFinished > 50000 && millisUntilFinished < 60000) {
+				processRound.setTextColor(getResources().getColor(
+						R.color.pwniv3));
+				processRound.setText("هيا هيا");
+			}
+			if (millisUntilFinished > 60000 && millisUntilFinished < 90000) {
+				processRound.setTextColor(getResources().getColor(
+						R.color.pwniv2));
+				processRound.setText("خطر");
+			}
+			if (millisUntilFinished > 90000) {
+				processRound.setTextColor(getResources().getColor(
+						R.color.pwniv2));
+				processRound.setText("إسرع");
+			}
+			processRound.setProgress(nbImage * 3);
+		}
 	}
 
 }

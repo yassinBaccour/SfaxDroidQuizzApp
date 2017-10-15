@@ -7,8 +7,12 @@
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
-    <application android:allowBackup="true" android:label="@string/app_name"
-        android:icon="@drawable/ic_launcher" android:supportsRtl="true"  android:name=".IslamicQuizzApplication"
+    <application
+        android:name=".IslamicQuizzApplication"
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
         android:theme="@style/MyTheme">
         <meta-data android:name="net.hockeyapp.android.appIdentifier" android:value="${HOCKEYAPP_APP_ID}" />
         <activity
@@ -32,10 +36,6 @@
         </activity>
         <activity
             android:name=".ui.activity.StarOrOverActivity"
-            android:label="@string/app_name" >
-        </activity>
-        <activity
-            android:name=".VsIsTrueOrFalseActivity"
             android:label="@string/app_name" >
         </activity>
         <!-- Google Play Service -->

@@ -1,6 +1,10 @@
-package com.islammicapp.islamicquizz.beans;
+package com.islammicapp.islamicquizz.utils;
 
 import android.content.Context;
+
+import com.islammicapp.islamicquizz.beans.GameType;
+import com.islammicapp.islamicquizz.beans.QuestionReponse;
+import com.islammicapp.islamicquizz.beans.WithTimer;
 
 import org.json.JSONArray;
 import org.json.JSONException;

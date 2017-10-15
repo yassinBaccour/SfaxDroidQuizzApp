@@ -14,42 +14,40 @@ import android.view.ViewGroup;
 import android.widget.ListView;
 import android.widget.TextView;
 
-import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
 import com.islammicapp.islamicquizz.Listener;
 import com.islammicapp.islamicquizz.ProgressWheel;
 import com.islammicapp.islamicquizz.R;
+import com.islammicapp.islamicquizz.beans.GameType;
+import com.islammicapp.islamicquizz.beans.QuestionReponse;
+import com.islammicapp.islamicquizz.beans.ViewModel;
+import com.islammicapp.islamicquizz.beans.WithTimer;
+import com.islammicapp.islamicquizz.ui.activity.HomeActivity;
 import com.islammicapp.islamicquizz.ui.adapters.AdapterTrueFalseGame;
-import com.parse.FindCallback;
-import com.parse.ParseException;
-import com.parse.ParseObject;
-import com.parse.ParseQuery;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import de.keyboardsurfer.android.widget.crouton.Crouton;
 
 public class VsIsTrueOrFalseFragment extends Fragment {
-	String parseTableName = "truefalse";
+
 	private TextView textViewCorrectQ, textViewRestQ;
-	public int NBcorrectQ = 0;
-	public int NbRestFalseQ = 10;
-	public MyCount timer;
-	public int nbImage = 0;
-	SharedPreferences settings;
-	ProgressWheel processRound;
-	List<ParseQuery<ParseObject>> queries;
-	public ListView maListViewPerso;
-	public AdapterTrueFalseGame adapter;
-	private MediaPlayer rightAnsware, wrongeAnsware;
-	AudioManager meng;
-	int volume;
-	Vibrator myVib;
-	private boolean isSoundEffect;
+    private int NBcorrectQ = 0;
+    private int NbRestFalseQ = 10;
+    private MyCount timer;
+    private int nbImage = 0;
+    private SharedPreferences settings;
+    private ProgressWheel processRound;
+    private ListView maListViewPerso;
+    private AdapterTrueFalseGame adapter;
+    private MediaPlayer rightAnsware, wrongeAnsware;
+    private AudioManager meng;
+    private int volume;
+    private Vibrator myVib;
+    private boolean isSoundEffect;
 	private boolean isVibration;
-	public int nbCorrectQuestionToWinTrueFalse = 100;
-	private View view;
-	Listener mListener = null;
+    private int nbCorrectQuestionToWinTrueFalse = 100;
+    private View view;
+    private Listener mListener = null;
 
 	@Override
 	public void onDestroyView() {
@@ -115,32 +113,14 @@ public class VsIsTrueOrFalseFragment extends Fragment {
 	}
 
 	public void ChargementAvecPosition() {
-		queries = new ArrayList<ParseQuery<ParseObject>>();
-		queries.add(ParseQuery.getQuery(parseTableName));
-		ParseQuery<ParseObject> mainQuery = ParseQuery.or(queries);
-		mainQuery.clearCachedResult();
-		mainQuery.findInBackground(new FindCallback<ParseObject>() {
-			@Override
-			public void done(List<ParseObject> results, ParseException e) {
-				try {
-					ArrayList<ParseObject> objects = new ArrayList<ParseObject>();
-					if (results != null && results.size() > 0) {
-						for (int i = 0; i < results.size(); i++) {
-							objects.add(results.get(i));
-						}
-						if (objects != null && objects.size() > 0) {
-							adapter = new AdapterTrueFalseGame(
-									getActivity(),
-									R.layout.colonne_true_false, objects);
-							maListViewPerso.setAdapter(adapter);
-							StartTimer();
-						}
-					}
-				} catch (Exception e1) {
-				}
-			}
-		});
-	}
+        ArrayList<QuestionReponse> objects = ViewModel.Current.fileUtils.ParseJasonFile("truefalse.json", GameType.TrueFalseWithTimer,
+                WithTimer.WITH_TIMER);
+        adapter = new AdapterTrueFalseGame(
+                getActivity(),
+                R.layout.colonne_true_false, objects);
+        maListViewPerso.setAdapter(adapter);
+        StartTimer();
+    }
 
 	public void SetFalse() {
 		Crouton.cancelAllCroutons();
@@ -196,33 +176,6 @@ public class VsIsTrueOrFalseFragment extends Fragment {
 		mListener.ReturnToHomeActivityFromTrueAndFalseGameAndDispalyPopUp();
 	}
 
-	public class MyCount extends CountDownTimer {
-		public MyCount(long millisInFuture, long countDownInterval) {
-			super(millisInFuture, countDownInterval);
-		}
-
-		@Override
-		public void onFinish() {
-			UpdateQSharedPref();
-			StopTimer();
-			Gameover();
-		}
-
-		@Override
-		public void onTick(long millisUntilFinished) {
-			nbImage++;
-			if (millisUntilFinished < 2000) {
-			}
-			if (millisUntilFinished > 50000 && millisUntilFinished < 60000) {
-			}
-			if (millisUntilFinished > 60000 && millisUntilFinished < 90000) {
-			}
-			if (millisUntilFinished > 90000) {
-			}
-			processRound.setProgress(nbImage * 3);
-		}
-	}
-
     private void unlockLevelCompletedAchivement(int score)
     {
         if (score == 5) {
@@ -263,6 +216,33 @@ public class VsIsTrueOrFalseFragment extends Fragment {
         {
             mListener
                     .unlockAchievement(R.string.achievement_true_false_level_8, "True False Level 8");
+        }
+    }
+
+    public class MyCount extends CountDownTimer {
+        public MyCount(long millisInFuture, long countDownInterval) {
+            super(millisInFuture, countDownInterval);
+        }
+
+        @Override
+        public void onFinish() {
+            UpdateQSharedPref();
+            StopTimer();
+            Gameover();
+        }
+
+        @Override
+        public void onTick(long millisUntilFinished) {
+            nbImage++;
+            if (millisUntilFinished < 2000) {
+            }
+            if (millisUntilFinished > 50000 && millisUntilFinished < 60000) {
+            }
+            if (millisUntilFinished > 60000 && millisUntilFinished < 90000) {
+            }
+            if (millisUntilFinished > 90000) {
+            }
+            processRound.setProgress(nbImage * 3);
         }
     }
 }

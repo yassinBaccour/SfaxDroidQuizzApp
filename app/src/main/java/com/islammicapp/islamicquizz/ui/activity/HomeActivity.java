@@ -1,4 +1,5 @@
 package com.islammicapp.islamicquizz.ui.activity;
+
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -11,15 +12,16 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+
 import com.google.android.gms.appindexing.Action;
 import com.google.android.gms.appindexing.AppIndex;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.games.Games;
-import com.islammicapp.islamicquizz.Base.BaseGameActivity;
 import com.islammicapp.islamicquizz.Listener;
 import com.islammicapp.islamicquizz.ProgressWheel;
 import com.islammicapp.islamicquizz.R;
+import com.islammicapp.islamicquizz.base.BaseGameActivity;
 import com.islammicapp.islamicquizz.beans.GameData;
 import com.islammicapp.islamicquizz.ui.fragments.NormalGameFinishedDialogFragment;
 import com.islammicapp.islamicquizz.ui.fragments.SettingFragment;
@@ -27,28 +29,26 @@ import com.islammicapp.islamicquizz.ui.fragments.TrueFalseGameFinishedDialogFrag
 import com.islammicapp.islamicquizz.ui.fragments.VsIsTrueOrFalseFragment;
 import com.islammicapp.islamicquizz.ui.fragments.VsNormalGameFragment;
 import com.islammicapp.islamicquizz.utils.Constants;
+
 import net.hockeyapp.android.CrashManager;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+
 import de.keyboardsurfer.android.widget.crouton.Crouton;
 import de.keyboardsurfer.android.widget.crouton.Style;
 
 public class HomeActivity extends BaseGameActivity implements
         View.OnClickListener, GoogleApiClient.OnConnectionFailedListener,
         Listener {
-    private Button btnPlay, btnLeaderboard, btnAchievement, btnLearning,
-            btnVsTime, btnQuran, btnTrueFalse;
-    private ImageView btnRate, btnSetting;
     public static final String PREFS_NAME = "preferences";
-    private static final String DATABASE_NAME = "database.db";
     public static final String SOUND_EFFECT = "sound_effect";
     public static final String VIBRATION = "vibration";
     public static final String TOTAL_SCORE = "total_score";
-    private static long back_pressed;
     // Achivement
     public static final String LEVEL_COMPLETED = "level_completed";
     public static final String IS_LAST_LEVEL_COMPLETED = "is_last_level_completed";
@@ -57,7 +57,12 @@ public class HomeActivity extends BaseGameActivity implements
     public static final String COUNT_QUESTION_COMPLETED = "count_question_completed";
     public static final String COUNT_RIGHT_ANSWARE_QUESTIONS = "count_right_answare_questions";
     public static final String VERY_CURIOUS_UNLOCK = "is_very_curious_unlocked";
+    private static final String DATABASE_NAME = "database.db";
+    private static long back_pressed;
     final int RC_UNUSED = 5001;
+    public boolean isAfterNormalOpen = false;
+    public boolean isInTrueFalseGame = false;
+    public int CompagneCurrentLevel = 1;
     SharedPreferences settings;
     VsNormalGameFragment mQuizPlayFragment;
     VsIsTrueOrFalseFragment copie;
@@ -65,12 +70,15 @@ public class HomeActivity extends BaseGameActivity implements
     NormalGameFinishedDialogFragment mafterNormalGame;
     TrueFalseGameFinishedDialogFragment mafterTrueOrFalse;
     Context context;
+    private Button btnPlay, btnLeaderboard, btnAchievement, btnLearning,
+            btnVsTime, btnQuran, btnTrueFalse;
+    private ImageView btnRate, btnSetting;
     private GameData gameData;
-    public boolean isAfterNormalOpen = false;
-    public boolean isInTrueFalseGame = false;
-    public int CompagneCurrentLevel = 1;
-
     private GoogleApiClient client;
+
+    public HomeActivity() {
+        super(BaseGameActivity.CLIENT_GAMES | BaseGameActivity.CLIENT_APPSTATE);
+    }
 
     public void SetFalse() {
         if (copie != null)
@@ -80,10 +88,6 @@ public class HomeActivity extends BaseGameActivity implements
     public void SetCorrect() {
         if (copie != null)
             copie.SetCorrect();
-    }
-
-    public HomeActivity() {
-        super(BaseGameActivity.CLIENT_GAMES | BaseGameActivity.CLIENT_APPSTATE);
     }
 
     @Override
