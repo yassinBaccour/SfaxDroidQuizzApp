@@ -3,7 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/app/app.iml" filepath="$PROJECT_DIR$/app/app.iml" />
-      <module fileurl="file://$PROJECT_DIR$/islamicquizz.iml" filepath="$PROJECT_DIR$/islamicquizz.iml" />
+      <module fileurl="file://$PROJECT_DIR$/com.islammicapp.islamicquizz.iml" filepath="$PROJECT_DIR$/com.islammicapp.islamicquizz.iml" />
     </modules>
   </component>
 </project>
