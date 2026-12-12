@@ -92,7 +92,7 @@ class Device:
     def current_activity(self):
         out = self.sh("dumpsys activity activities | grep -m1 topResumedActivity")
         m = re.search(r"([\w.]+/[\w.$]+)", out)
-        return m.group(1).split("/")[-1] if m else ""
+        return m.group(1).split("/")[-1].split(".")[-1] if m else ""
 
     # ---- entrées
     def tap(self, x, y):
