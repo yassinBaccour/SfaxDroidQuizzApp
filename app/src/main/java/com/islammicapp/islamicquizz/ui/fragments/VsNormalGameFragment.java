@@ -154,8 +154,8 @@ public class VsNormalGameFragment extends SimpleFragment implements OnClickListe
             btnOpt2.setClickable(false);
             btnOpt3.setClickable(false);
             btnOpt4.setClickable(false);
-            switch (v.getId()) {
-                case R.id.btnOpt1:
+            int clickedId = v.getId();
+if (clickedId == R.id.btnOpt1) {
                     if (btnOpt1
                             .getText()
                             .toString()
@@ -171,8 +171,7 @@ public class VsNormalGameFragment extends SimpleFragment implements OnClickListe
                         wrongeQuestion();
                         quextionIndex++;
                     }
-                    break;
-                case R.id.btnOpt2:
+} else if (clickedId == R.id.btnOpt2) {
                     if (btnOpt2
                             .getText()
                             .toString()
@@ -188,8 +187,7 @@ public class VsNormalGameFragment extends SimpleFragment implements OnClickListe
                         wrongeQuestion();
                         quextionIndex++;
                     }
-                    break;
-                case R.id.btnOpt3:
+} else if (clickedId == R.id.btnOpt3) {
                     if (btnOpt3
                             .getText()
                             .toString()
@@ -205,8 +203,7 @@ public class VsNormalGameFragment extends SimpleFragment implements OnClickListe
                         wrongeQuestion();
                         quextionIndex++;
                     }
-                    break;
-                case R.id.btnOpt4:
+} else if (clickedId == R.id.btnOpt4) {
                     if (btnOpt4
                             .getText()
                             .toString()
@@ -222,8 +219,7 @@ public class VsNormalGameFragment extends SimpleFragment implements OnClickListe
                         wrongeQuestion();
                         quextionIndex++;
                     }
-                    break;
-            }
+}
         } else {
             mHandler.postDelayed(mUpdateUITimerTask, 2 * 10);
         }

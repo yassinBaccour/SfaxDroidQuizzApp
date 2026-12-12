@@ -3,14 +3,11 @@ package com.islammicapp.islamicquizz.base;
 import android.app.Activity;
 import android.content.Context;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v4.app.Fragment;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
-import butterknife.ButterKnife;
-import butterknife.Unbinder;
 
 /**
  * Created by yassin baccour on 15/10/2017.
@@ -22,7 +19,6 @@ public abstract class SimpleFragment extends Fragment {
     protected Activity mActivity;
     protected Context mContext;
     protected boolean isInited = false;
-    private Unbinder mUnBinder;
 
     @Override
     public void onAttach(Context context) {
@@ -41,7 +37,6 @@ public abstract class SimpleFragment extends Fragment {
     @Override
     public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        mUnBinder = ButterKnife.bind(this, view);
         isInited = true;
         initEventAndData();
     }
@@ -49,7 +44,6 @@ public abstract class SimpleFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        mUnBinder.unbind();
     }
 
     protected abstract int getLayoutId();

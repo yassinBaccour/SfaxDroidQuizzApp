@@ -119,7 +119,7 @@
             android:visibility="visible" />
     </RelativeLayout>
 
-    <android.support.v7.widget.CardView
+    <androidx.cardview.widget.CardView
         xmlns:card_view="http://schemas.android.com/apk/res-auto"
         android:layout_margin="10dp"
         android:layout_below="@+id/top_panel"
@@ -225,7 +225,7 @@
             </TableRow>
         </TableLayout>
         </RelativeLayout>
-        </android.support.v7.widget.CardView>
+        </androidx.cardview.widget.CardView>
 
 
 

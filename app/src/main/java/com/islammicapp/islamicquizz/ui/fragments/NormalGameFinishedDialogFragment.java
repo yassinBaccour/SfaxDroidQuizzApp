@@ -3,7 +3,7 @@ package com.islammicapp.islamicquizz.ui.fragments;
 import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.support.v4.app.Fragment;
+import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
@@ -73,10 +73,9 @@ public class NormalGameFinishedDialogFragment extends Fragment implements OnClic
 	}
 
 	public void onClick(View v) {
-		switch (v.getId()) {
-		case R.id.imageView:
+		int clickedId = v.getId();
+if (clickedId == R.id.imageView) {
             getActivity().onBackPressed();
-			break;
-		}
+}
 	}
 }

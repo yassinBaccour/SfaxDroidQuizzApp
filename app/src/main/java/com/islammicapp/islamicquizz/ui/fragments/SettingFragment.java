@@ -55,23 +55,20 @@ public class SettingFragment extends SimpleFragment implements OnClickListener {
     public void onClick(View v) {
 		Log.i("info", "Start");
 
-		switch (v.getId()) {
-		case R.id.toggleSoundEffect:
+		int clickedId = v.getId();
+if (clickedId == R.id.toggleSoundEffect) {
 			SharedPreferences.Editor editor = settings.edit();
 			Log.i("info", "" + toggleSoundEffect.isChecked());
-			editor = settings.edit();
 			editor.putBoolean(Constants.SOUND_EFFECT,
 					toggleSoundEffect.isChecked());
 			editor.commit();
-			break;
-		case R.id.toggleVibration:
+} else if (clickedId == R.id.toggleVibration) {
 			Log.i("info", "" + toggleVibration.isChecked());
-			editor = settings.edit();
+			SharedPreferences.Editor editor = settings.edit();
 			editor.putBoolean(Constants.VIBRATION,
 					toggleVibration.isChecked());
 			editor.commit();
-			break;
-		}
+}
 	}
  
 

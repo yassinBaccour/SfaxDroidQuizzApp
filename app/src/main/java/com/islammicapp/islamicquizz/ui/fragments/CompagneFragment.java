@@ -6,11 +6,12 @@ import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.Vibrator;
-import android.support.v4.app.Fragment;
+import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import com.islammicapp.islamicquizz.R;
@@ -22,7 +23,6 @@ import com.islammicapp.islamicquizz.utils.Constants;
 
 import java.util.List;
 
-import co.mobiwise.library.ProgressLayout;
 
 /**
  * Created by yassin baccour on 26/07/2016.
@@ -36,7 +36,7 @@ public class CompagneFragment extends Fragment implements View.OnClickListener {
     private boolean isVibration;
     private MediaPlayer rightAnsware, wrongeAnsware;
     private TextView txtQuestion;
-    private ProgressLayout progressLayout;
+    private ProgressBar progressLayout;
     private Button btnOpt1, btnOpt2, btnOpt3, btnOpt4;
     private int CurrentLevel = 1;
     private GameLevel CurrentGameLevel;
@@ -62,7 +62,7 @@ public class CompagneFragment extends Fragment implements View.OnClickListener {
                 Constants.SOUND_EFFECT, true);
         isVibration = settings.getBoolean(Constants.VIBRATION,
                 true);
-        progressLayout = (ProgressLayout) v.findViewById(R.id.progressLayout);
+        progressLayout = (ProgressBar) v.findViewById(R.id.progressLayout);
         btnOpt1 = (Button) v.findViewById(R.id.btnOpt1);
         btnOpt1.setOnClickListener(this);
         btnOpt2 = (Button) v.findViewById(R.id.btnOpt2);
@@ -72,7 +72,6 @@ public class CompagneFragment extends Fragment implements View.OnClickListener {
         btnOpt4 = (Button) v.findViewById(R.id.btnOpt4);
         btnOpt4.setOnClickListener(this);
         txtQuestion = (TextView) v.findViewById(R.id.txt_question);
-        progressLayout.start();
     }
 
 
@@ -120,16 +119,12 @@ public class CompagneFragment extends Fragment implements View.OnClickListener {
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.btnOpt1:
-                break;
-            case R.id.btnOpt2:
-                break;
-            case R.id.btnOpt3:
-                break;
-            case R.id.btnOpt4:
-                break;
-        }
+        int clickedId = v.getId();
+if (clickedId == R.id.btnOpt1) {
+} else if (clickedId == R.id.btnOpt2) {
+} else if (clickedId == R.id.btnOpt3) {
+} else if (clickedId == R.id.btnOpt4) {
+}
     }
 
     private void PlayWrongSound() {

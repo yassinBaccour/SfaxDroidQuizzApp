@@ -62,10 +62,9 @@ public class TrueFalseGameFinishedDialogFragment extends SimpleFragment implemen
     }
 
 	public void onClick(View v) {
-		switch (v.getId()) {
-		case R.id.imageView:
+		int clickedId = v.getId();
+if (clickedId == R.id.imageView) {
             getActivity().onBackPressed();
-			break;
-		}
+}
 	}
 }

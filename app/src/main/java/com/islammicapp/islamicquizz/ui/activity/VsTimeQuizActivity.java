@@ -381,8 +381,8 @@ public class VsTimeQuizActivity extends SimpleActivity implements OnClickListene
 	public void onClick(View v) {
 		RemoveToast();
 		SetButtonClickable(false);
-		switch (v.getId()) {
-		case R.id.btnQ1:
+		int clickedId = v.getId();
+if (clickedId == R.id.btnQ1) {
 			if (VerifQuestion(btnQ1.getText().toString())) {
 				btnQ1.setBackgroundResource(R.drawable.button_green);
 				ViewModel.Current.fileUtils.rightSound();
@@ -393,9 +393,7 @@ public class VsTimeQuizActivity extends SimpleActivity implements OnClickListene
 				ViewModel.Current.fileUtils.playWrongSound();
 			}
 			mHandler.postDelayed(mUpdateUITimerTask, 2 * 250);
-
-			break;
-		case R.id.btnQ2:
+} else if (clickedId == R.id.btnQ2) {
 			if (VerifQuestion(btnQ2.getText().toString())) {
 				btnQ2.setBackgroundResource(R.drawable.button_green);
 				ViewModel.Current.fileUtils.rightSound();
@@ -406,8 +404,7 @@ public class VsTimeQuizActivity extends SimpleActivity implements OnClickListene
 				ViewModel.Current.fileUtils.playWrongSound();
 			}
 			mHandler.postDelayed(mUpdateUITimerTask, 2 * 250);
-			break;
-		case R.id.btnQ3:
+} else if (clickedId == R.id.btnQ3) {
 			if (VerifQuestion(btnQ3.getText().toString())) {
 				btnQ3.setBackgroundResource(R.drawable.button_green);
 				ViewModel.Current.fileUtils.rightSound();
@@ -418,8 +415,7 @@ public class VsTimeQuizActivity extends SimpleActivity implements OnClickListene
 				ViewModel.Current.fileUtils.playWrongSound();
 			}
 			mHandler.postDelayed(mUpdateUITimerTask, 2 * 250);
-			break;
-		case R.id.btnQ4:
+} else if (clickedId == R.id.btnQ4) {
 			if (VerifQuestion(btnQ4.getText().toString())) {
 				btnQ4.setBackgroundResource(R.drawable.button_green);
 				ViewModel.Current.fileUtils.rightSound();
@@ -430,33 +426,29 @@ public class VsTimeQuizActivity extends SimpleActivity implements OnClickListene
 				ViewModel.Current.fileUtils.playWrongSound();
 			}
 			mHandler.postDelayed(mUpdateUITimerTask, 2 * 250);
-			break;
-		case R.id.imageViewCinquente:
+} else if (clickedId == R.id.imageViewCinquente) {
 			JokerCinquente();
 			ShowJokerToast(getString(R.string.joker50));
 			SetButtonClickable(true);
-			break;
-		case R.id.imageViewJoker:
+} else if (clickedId == R.id.imageViewJoker) {
 			JokerMoinUn();
 			ShowJokerToast(getString(R.string.jokermoiun));
 			SetButtonClickable(true);
-			break;
-		case R.id.imageViewLifePlus:
+} else if (clickedId == R.id.imageViewLifePlus) {
 			NbRestFalseQ = NbRestFalseQ + 3;
 			imageViewLifePlus.setVisibility(View.GONE);
 			imageViewLifePlus.setEnabled(false);
 			textViewRestQ.setText(NbRestFalseQ + "");
 			ShowJokerToast(getString(R.string.jokerpluerror));
 			SetButtonClickable(true);
-			break;
-		case R.id.imageViewJokerTime:
+} else if (clickedId == R.id.imageViewJokerTime) {
 			NbRestFalseQ = NbRestFalseQ + 1;
 			textViewRestQ.setText(NbRestFalseQ + "");
 			imageViewJokerTime.setVisibility(View.GONE);
 			imageViewJokerTime.setEnabled(false);
 			ShowJokerToast(getString(R.string.jokerTime));
 			SetButtonClickable(true);
-		}
+}
 	}
 
 	public void SetButtonClickable(Boolean isClickable) {

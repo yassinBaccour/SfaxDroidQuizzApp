@@ -7,12 +7,10 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 
-import com.google.android.gms.games.Games;
 import com.islammicapp.islamicquizz.Listener;
 import com.islammicapp.islamicquizz.ProgressWheel;
 import com.islammicapp.islamicquizz.R;
 import com.islammicapp.islamicquizz.base.BaseGameActivity;
-import com.islammicapp.islamicquizz.base.GameServiceBaseActivity;
 import com.islammicapp.islamicquizz.beans.GameData;
 import com.islammicapp.islamicquizz.beans.ViewModel;
 import com.islammicapp.islamicquizz.ui.fragments.NormalGameFinishedDialogFragment;
@@ -25,7 +23,7 @@ import com.islammicapp.islamicquizz.utils.Constants;
 import de.keyboardsurfer.android.widget.crouton.Crouton;
 import de.keyboardsurfer.android.widget.crouton.Style;
 
-public class HomeActivity extends GameServiceBaseActivity implements
+public class HomeActivity extends BaseGameActivity implements
         View.OnClickListener,
         Listener {
 
@@ -43,10 +41,6 @@ public class HomeActivity extends GameServiceBaseActivity implements
             btnVsTime, btnQuran, btnTrueFalse;
     private ImageView btnRate, btnSetting;
 
-    public HomeActivity() {
-        super(BaseGameActivity.CLIENT_GAMES | BaseGameActivity.CLIENT_APPSTATE);
-    }
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -54,7 +48,6 @@ public class HomeActivity extends GameServiceBaseActivity implements
         InitWidget();
         InitFragment();
         ViewModel.Current.fileUtils.checkDB(this);
-        beginUserInitiatedSignIn();
     }
 
     public void InitWidget() {
@@ -102,55 +95,36 @@ public class HomeActivity extends GameServiceBaseActivity implements
     }
     @Override
     public void updateLeaderboardsVsTime(int finalScore) {
-        if (isSignedIn()) {
-            if (finalScore >= 0) {
-                Games.Leaderboards.submitScore(getApiClient(),
-                        getString(R.string.leaderboard_BestTimeScore),
-                        finalScore);
-            }
+        if (finalScore >= 0) {
+            submitScore(getString(R.string.leaderboard_BestTimeScore), finalScore);
         }
     }
 
     @Override
     public void updateLeaderboardsQuran(int finalScore) {
-        if (isSignedIn()) {
-            if (finalScore >= 0) {
-                Games.Leaderboards.submitScore(getApiClient(),
-                        getString(R.string.leaderboard_QuranQuizzScore),
-                        finalScore);
-            }
+        if (finalScore >= 0) {
+            submitScore(getString(R.string.leaderboard_QuranQuizzScore), finalScore);
         }
     }
 
     @Override
     public void updateLeaderboardsLevelQuran(int finalScore) {
-        if (isSignedIn()) {
-            if (finalScore >= 0) {
-                Games.Leaderboards.submitScore(getApiClient(),
-                        getString(R.string.leaderboard_level_quran_game),
-                        finalScore);
-            }
+        if (finalScore >= 0) {
+            submitScore(getString(R.string.leaderboard_level_quran_game), finalScore);
         }
     }
 
     @Override
     public void updateLeaderboardsLevelVsTime(int finalScore) {
-        if (isSignedIn()) {
-            if (finalScore >= 0) {
-                Games.Leaderboards.submitScore(getApiClient(),
-                        getString(R.string.leaderboard_level_vs_time),
-                        finalScore);
-            }
+        if (finalScore >= 0) {
+            submitScore(getString(R.string.leaderboard_level_vs_time), finalScore);
         }
     }
 
     @Override
     public void updateLeaderboards(int finalScore) {
-        if (isSignedIn()) {
-            if (finalScore >= 0) {
-                Games.Leaderboards.submitScore(getApiClient(),
-                        getString(R.string.leaderboard_quiz_power), finalScore);
-            }
+        if (finalScore >= 0) {
+            submitScore(getString(R.string.leaderboard_quiz_power), finalScore);
         }
     }
 
@@ -203,9 +177,8 @@ public class HomeActivity extends GameServiceBaseActivity implements
     @Override
     public void onResume() {
         super.onResume();
-        checkForCrashes();
         SetProgressWheel();
-        if (!isSignedIn() && Constants.isFromActivity != null && !Constants.isFromActivity.isEmpty()) {
+        if (Constants.isFromActivity != null && !Constants.isFromActivity.isEmpty()) {
             if (Constants.isFromActivity.equalsIgnoreCase("time")) {
                 int correctQuestionVsTime = settings.getInt(
                         "CorrectVsTimeGenerale", 0);
@@ -218,8 +191,6 @@ public class HomeActivity extends GameServiceBaseActivity implements
                 UnlockAchivmentForQuranLevel();
                 UnlockAchivmentForQuranActivity();
             }
-        } else if (settings.getInt("isConnected", 0) == 0) {
-            ViewModel.Current.device.ShowToast(this);
         }
         Constants.isFromActivity = "";
         Constants.isOverGame = "";
@@ -247,35 +218,26 @@ public class HomeActivity extends GameServiceBaseActivity implements
     @Override
     public void onClick(View v) {
         RemoveToast();
-        switch (v.getId()) {
-            case R.id.btnPlay:
+        int clickedId = v.getId();
+if (clickedId == R.id.btnPlay) {
                 OpenNormalGameFragment();
-                break;
-            case R.id.btnLeaderboard:
+} else if (clickedId == R.id.btnLeaderboard) {
                 OpenLeaderboardList();
-                break;
-            case R.id.btnAchievement:
+} else if (clickedId == R.id.btnAchievement) {
                 OpenAchivementList();
-                break;
-            case R.id.btnLearning:
+} else if (clickedId == R.id.btnLearning) {
                 OpenStadyActivity();
-                break;
-            case R.id.btnSetting:
+} else if (clickedId == R.id.btnSetting) {
                 OpenSettingsFragment();
-                break;
-            case R.id.btnRate:
+} else if (clickedId == R.id.btnRate) {
                 ViewModel.Current.device.RateApplication(this);
-                break;
-            case R.id.btnVsTime:
+} else if (clickedId == R.id.btnVsTime) {
                 ViewModel.Current.device.OpenVsTimeActivity(this);
-                break;
-            case R.id.btnQuran:
+} else if (clickedId == R.id.btnQuran) {
                 ViewModel.Current.device.OpenQuranActivty(this);
-                break;
-            case R.id.btnTrueFalse:
+} else if (clickedId == R.id.btnTrueFalse) {
                 OpenTrueOrFalseGame();
-                break;
-        }
+}
     }
 
     public void OpenTrueOrFalseGame() {
@@ -288,9 +250,7 @@ public class HomeActivity extends GameServiceBaseActivity implements
     public void OpenNormalGameFragment() {
         if (gameData.getLevelCompleted() == 0
                 || gameData.getLevelCompleted() == 1) {
-            if (isSignedIn()) {
-                unlockAchievement(R.string.achievement_beginner, "Beginner");
-            }
+            unlockAchievement(R.string.achievement_beginner, "Beginner");
         }
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, mQuizPlayFragment)
@@ -298,31 +258,15 @@ public class HomeActivity extends GameServiceBaseActivity implements
     }
 
     public void OpenLeaderboardList() {
-        if (isSignedIn()) {
-            SharedPreferences.Editor edit = settings.edit();
-            edit.putInt(Constants.VERY_CURIOUS_UNLOCK, 1);
-            edit.commit();
-            unlockAchievement(R.string.achievement_very_curious,
-                    "Very Curious");
-            startActivityForResult(
-                    Games.Leaderboards
-                            .getAllLeaderboardsIntent(getApiClient()),
-                    RC_UNUSED);
-        } else {
-            beginUserInitiatedSignIn();
-        }
+        // Google Play Games v1 leaderboards are no longer available.
+        SharedPreferences.Editor edit = settings.edit();
+        edit.putInt(Constants.VERY_CURIOUS_UNLOCK, 1);
+        edit.commit();
+        unlockAchievement(R.string.achievement_very_curious, "Very Curious");
     }
 
     public void OpenAchivementList() {
-        if (isSignedIn()) {
-            unlockAchievement(R.string.achievement_curious, "Curious");
-            startActivityForResult(
-                    Games.Achievements
-                            .getAchievementsIntent(getApiClient()),
-                    RC_UNUSED);
-        } else {
-            beginUserInitiatedSignIn();
-        }
+        unlockAchievement(R.string.achievement_curious, "Curious");
     }
 
     public void OpenStadyActivity() {
@@ -354,13 +298,14 @@ public class HomeActivity extends GameServiceBaseActivity implements
     }
 
 
+    /**
+     * Google Play Games v1 (GoogleApiClient) has been shut down: leaderboards and
+     * achievements are no longer synchronised online.
+     */
     public void unlockAchievement(int achievementId, String fallbackString) {
-        if (isSignedIn()) {
-            Games.Achievements.unlock(getApiClient(), getString(achievementId));
-        } else {
-            ViewModel.Current.device.ShowToast(getString(R.string.achievement) + " - " + fallbackString,
-                    getString(R.string.messagetosingup), this);
-        }
+    }
+
+    private void submitScore(String leaderboardId, int score) {
     }
 
     public void RemoveToast() {
@@ -414,23 +359,15 @@ public class HomeActivity extends GameServiceBaseActivity implements
 
     @Override
     public void updateNormalGameScore(int finalScore) {
-        if (isSignedIn()) {
-            if (finalScore >= 0) {
-                Games.Leaderboards.submitScore(getApiClient(),
-                        getString(R.string.leaderboard_Level_normal_game),
-                        finalScore);
-            }
+        if (finalScore >= 0) {
+            submitScore(getString(R.string.leaderboard_Level_normal_game), finalScore);
         }
     }
 
     @Override
     public void updateLeaderboardsTrueOrFalse(int finalScore) {
-        if (isSignedIn()) {
-            if (finalScore >= 0) {
-                Games.Leaderboards.submitScore(getApiClient(),
-                        getString(R.string.leaderboard_True_Or_false),
-                        finalScore);
-            }
+        if (finalScore >= 0) {
+            submitScore(getString(R.string.leaderboard_True_Or_false), finalScore);
         }
     }
 
