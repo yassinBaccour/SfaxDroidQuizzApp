@@ -66,3 +66,6 @@ fastlane/readme.md
 # Robot de test
 tools/robot/reports/
 __pycache__/
+
+# Kotlin compiler sessions
+.kotlin/
