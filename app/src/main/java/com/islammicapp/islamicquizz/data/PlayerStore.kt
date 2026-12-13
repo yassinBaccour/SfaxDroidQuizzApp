@@ -98,8 +98,23 @@ class PlayerStore(context: Context) {
     fun setSound(on: Boolean) = update { it.copy(sound = on) }
     fun setHaptics(on: Boolean) = update { it.copy(haptics = on) }
     fun setTheme(mode: Int) = update { it.copy(theme = mode) }
+    fun setPace(pace: Int) = update { it.copy(pace = pace.coerceIn(0, 2)) }
 
-    fun resetAll() = update { PlayerState(legacyImported = true, sound = it.sound, haptics = it.haptics, theme = it.theme) }
+    fun resetAll() = update {
+        PlayerState(legacyImported = true, sound = it.sound, haptics = it.haptics, theme = it.theme, pace = it.pace)
+    }
+
+    /**
+     * Oublie les questions qui n'existent plus dans la banque (retirées ou reformulées par une mise à jour),
+     * pour que « راجع أخطاءك » n'annonce pas des erreurs devenues introuvables.
+     */
+    @Synchronized
+    fun forgetUnknownQuestions(known: (String) -> Boolean) {
+        val s = current
+        val seen = s.seen.filterTo(HashSet(), known)
+        val wrong = s.wrong.filterTo(HashSet(), known)
+        if (seen.size != s.seen.size || wrong.size != s.wrong.size) update { it.copy(seen = seen, wrong = wrong) }
+    }
 
     // ---------------------------------------------------------------- fin de partie
 

@@ -6,7 +6,7 @@ Application Android de quiz islamique « اختبر معرفتك في الإسل
 
 ## Compiler, tester, lancer
 
-Le JDK est celui d'Android Studio ; il faut le désigner avant Gradle.
+Le JDK est celui d'Android Studio ; il faut le désigner avant Gradle (selon l'installation, le dossier est `Android Studio\jbr` ou `Android Studio1\jbr` : vérifier qu'il existe).
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
@@ -16,7 +16,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n com.islammicapp.islamicquizz/.MainActivity
 ```
 
-- Tests unitaires JVM uniquement (`app/src/test`), pas de tests instrumentés. `QuizDataTest` valide aussi la banque de questions : à lancer après toute modification de `assets/questions/*.json`.
+- Tests unitaires JVM uniquement (`app/src/test`), pas de tests instrumentés. `QuizDataTest` valide aussi la banque de questions : à lancer après toute modification de `assets/questions/*.json`. **Piège** : ces fichiers ne sont pas des entrées déclarées de la tâche Gradle, donc `testDebugUnitTest` peut répondre « UP-TO-DATE » sans rien relire : ajouter `--rerun` (et `--no-build-cache`). Gradle peut aussi échouer sur `FileAlreadyExistsException … problems-report.html` : ajouter `--no-problems-report`.
 - Git refuse le dépôt (« dubious ownership », propriétaire Windows différent). Utiliser `git -c safe.directory=C:/Android/Islamdevapp-islamicquizz <commande>` au lieu de modifier la configuration globale.
 
 ## Architecture en bref
@@ -35,6 +35,7 @@ adb shell am start -n com.islammicapp.islamicquizz/.MainActivity
 - Polices : Tajawal pour l'interface, Amiri pour les énoncés.
 - Les fichiers sont en UTF-8. Sous PowerShell, `Get-Content` affiche l'arabe en caractères illisibles : lire les fichiers avec l'outil Read plutôt qu'avec le shell.
 - Garder `CARTOGRAPHIE.md` à jour quand on change une règle de jeu, un mode, un seuil ou la structure du code.
+- **Toujours mettre à jour ce fichier (`CLAUDE.md`) après une mise à niveau** (versions d'AGP, Kotlin, Gradle, SDK, dépendances, JDK) **ou après une recherche** qui a appris quelque chose d'utile pour la suite (piège, commande, comportement inattendu, information devenue fausse). Corriger ou retirer ce qui n'est plus vrai plutôt que l'empiler.
 
 ## Contenu religieux
 

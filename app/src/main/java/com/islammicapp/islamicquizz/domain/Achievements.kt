@@ -30,6 +30,7 @@ object Achievements {
         Achievement("stars_10", "جامع النجوم", "اجمع ١٠ نجوم في المسار", "⭐", 10) { it.totalStars() },
         Achievement("stars_50", "سماء مرصّعة", "اجمع ٥٠ نجمة في المسار", "🌠", 50) { it.totalStars() },
         Achievement("stars_120", "ملك النجوم", "اجمع ١٢٠ نجمة في المسار", "👑", 120) { it.totalStars() },
+        Achievement("stars_250", "مجرّة المعرفة", "اجمع ٢٥٠ نجمة في المسار", "🌌", 250) { it.totalStars() },
         Achievement("perfect_1", "علامة كاملة", "أنهِ مرحلة بلا أي خطأ", "💯", 1) { it.perfectSessions },
         Achievement("perfect_10", "لا يخطئ", "أنهِ ١٠ اختبارات بلا خطأ", "💎", 10) { it.perfectSessions },
         Achievement("daily_7", "ضيف يومي", "أكمل ٧ تحديات يومية", "📅", 7) { it.dailyCount },

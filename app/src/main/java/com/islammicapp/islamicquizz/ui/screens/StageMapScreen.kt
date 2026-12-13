@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,7 +31,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,6 +45,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -52,8 +60,12 @@ import com.islammicapp.islamicquizz.ui.components.StarsRow
 import com.islammicapp.islamicquizz.ui.components.bounceClick
 import com.islammicapp.islamicquizz.ui.theme.AppTheme
 
-private val stageNames = listOf("البداية", "الانطلاق", "التقدّم", "التحدّي", "الإتقان", "القمّة")
-private val stageLevel = listOf("سهل", "سهل ومتوسط", "متوسط", "متوسط وصعب", "صعب", "الأصعب")
+private val stageNames = listOf("البداية", "الانطلاق", "التقدّم", "الارتقاء", "التحدّي", "التمكّن", "الإتقان", "التميّز", "النخبة", "القمّة")
+private val stageLevel = listOf("سهل", "سهل", "سهل ومتوسط", "متوسط", "متوسط", "متوسط وصعب", "متوسط وصعب", "صعب", "صعب", "الأصعب")
+
+/** Le chemin serpente de droite à gauche ; la dernière étape (la couronne) revient au centre. */
+private val zigzag = listOf(60, -10, -70, -10)
+private fun offsetOf(stage: Int): Int = if (stage == Categories.STAGES) 0 else zigzag[(stage - 1) % zigzag.size]
 
 @Composable
 fun StageMapScreen(categoryId: String, onBack: () -> Unit, onPlay: (Int) -> Unit) {
@@ -65,7 +77,14 @@ fun StageMapScreen(categoryId: String, onBack: () -> Unit, onPlay: (Int) -> Unit
     val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
         1f, 1.08f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "p",
     )
-    val offsets = listOf(60, -10, -70, -10, 60, 0)
+    val scroll = rememberScrollState()
+    // À l'ouverture, on amène à l'écran l'étape à jouer (la première ouverte sans étoile).
+    val currentStage = (1..Categories.STAGES).firstOrNull { player.isStageUnlocked(categoryId, it) && player.starsOf(categoryId, it) == 0 }
+    var currentY by remember { mutableIntStateOf(-1) }
+    val lead = with(LocalDensity.current) { 150.dp.roundToPx() }
+    LaunchedEffect(currentY) {
+        if (currentY > lead) scroll.animateScrollTo(currentY - lead, tween(700))
+    }
 
     Column(Modifier.fillMaxSize()) {
         // ---- en-tête coloré
@@ -93,15 +112,20 @@ fun StageMapScreen(categoryId: String, onBack: () -> Unit, onPlay: (Int) -> Unit
         }
 
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 22.dp, bottom = 40.dp),
+            Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding().padding(top = 22.dp, bottom = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             for (stage in 1..Categories.STAGES) {
                 val unlocked = player.isStageUnlocked(categoryId, stage)
                 val stars = player.starsOf(categoryId, stage)
                 val isCurrent = unlocked && stars == 0
-                if (stage > 1) Connector(offsets[stage - 2], offsets[stage - 1], pal.border, if (unlocked) cat.light else pal.border)
-                Column(Modifier.absoluteOffset(x = offsets[stage - 1].dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (stage > 1) Connector(offsetOf(stage - 1), offsetOf(stage), pal.border, if (unlocked) cat.light else pal.border)
+                Column(
+                    Modifier
+                        .absoluteOffset(x = offsetOf(stage).dp)
+                        .onGloballyPositioned { if (stage == currentStage && currentY < 0) currentY = it.positionInParent().y.toInt() },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
                     Box(
                         Modifier
                             .scale(if (isCurrent) pulse else 1f)
@@ -123,8 +147,8 @@ fun StageMapScreen(categoryId: String, onBack: () -> Unit, onPlay: (Int) -> Unit
                     }
                     Spacer(Modifier.height(6.dp))
                     StarsRow(stars, size = 18.dp)
-                    Text(stageNames[stage - 1], color = if (unlocked) pal.text else pal.textMuted, style = MaterialTheme.typography.labelLarge)
-                    Text(stageLevel[stage - 1], color = pal.textMuted, style = MaterialTheme.typography.labelSmall)
+                    Text(stageNames.getOrElse(stage - 1) { "المرحلة ${stage.ar()}" }, color = if (unlocked) pal.text else pal.textMuted, style = MaterialTheme.typography.labelLarge)
+                    Text(stageLevel.getOrElse(stage - 1) { "" }, color = pal.textMuted, style = MaterialTheme.typography.labelSmall)
                 }
             }
             Spacer(Modifier.height(20.dp))

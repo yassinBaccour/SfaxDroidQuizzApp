@@ -6,6 +6,7 @@ import com.islammicapp.islamicquizz.data.Question
 import com.islammicapp.islamicquizz.data.QuestionRepository
 import com.islammicapp.islamicquizz.data.QuizItem
 import com.islammicapp.islamicquizz.data.toItem
+import kotlin.math.roundToInt
 import kotlin.random.Random
 
 /**
@@ -15,18 +16,34 @@ import kotlin.random.Random
  */
 class QuizPicker(private val repo: QuestionRepository) {
 
-    /** Poids de tirage par difficulté (1, 2, 3) pour chaque étape. */
-    private val stageWeights = listOf(
-        floatArrayOf(0.70f, 0.30f, 0.00f),
-        floatArrayOf(0.50f, 0.40f, 0.10f),
-        floatArrayOf(0.30f, 0.50f, 0.20f),
-        floatArrayOf(0.15f, 0.50f, 0.35f),
-        floatArrayOf(0.10f, 0.40f, 0.50f),
-        floatArrayOf(0.00f, 0.30f, 0.70f),
-    )
+    companion object {
+        /**
+         * Poids de tirage par difficulté (1, 2, 3), du début à la fin du parcours d'un thème.
+         * La table est lue en proportion du nombre d'étapes : elle reste valable si [Categories.STAGES] change.
+         */
+        private val stageWeights = listOf(
+            floatArrayOf(0.80f, 0.20f, 0.00f),
+            floatArrayOf(0.65f, 0.35f, 0.00f),
+            floatArrayOf(0.50f, 0.40f, 0.10f),
+            floatArrayOf(0.35f, 0.50f, 0.15f),
+            floatArrayOf(0.25f, 0.50f, 0.25f),
+            floatArrayOf(0.15f, 0.50f, 0.35f),
+            floatArrayOf(0.10f, 0.45f, 0.45f),
+            floatArrayOf(0.05f, 0.40f, 0.55f),
+            floatArrayOf(0.00f, 0.35f, 0.65f),
+            floatArrayOf(0.00f, 0.20f, 0.80f),
+        )
+
+        /** Poids des difficultés 1, 2, 3 pour l'étape [stage] (1..[Categories.STAGES]). */
+        fun weightsFor(stage: Int): FloatArray {
+            val last = (Categories.STAGES - 1).coerceAtLeast(1)
+            val t = (stage.coerceIn(1, Categories.STAGES) - 1) / last.toFloat()
+            return stageWeights[(t * stageWeights.lastIndex).roundToInt()]
+        }
+    }
 
     fun stage(cat: String, stage: Int, state: PlayerState, rng: Random = Random.Default): List<QuizItem> {
-        val w = stageWeights[(stage - 1).coerceIn(0, stageWeights.lastIndex)]
+        val w = weightsFor(stage)
         val picked = weightedSample(
             repo.questions(cat), Categories.QUESTIONS_PER_STAGE, rng,
         ) { q -> w[q.difficulty - 1] * (if (q.id in state.seen) 1f else 4f) + 0.02f }

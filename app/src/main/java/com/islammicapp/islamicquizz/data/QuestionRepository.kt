@@ -46,6 +46,8 @@ class QuestionRepository(private val context: Context) {
     fun allQuestions(): List<Question> = byCategory.values.flatten()
     fun trueFalse(): List<TfStatement> = statements
     fun count(category: String): Int = byCategory[category]?.size ?: 0
+    /** Vrai si cet identifiant correspond encore à une question de la banque. */
+    fun contains(id: String): Boolean = id in byId
     val totalCount: Int get() = byCategory.values.sumOf { it.size } + statements.size
 
     fun itemById(id: String, rng: Random): QuizItem? = when (val s = byId[id]) {

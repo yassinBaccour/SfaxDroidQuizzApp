@@ -41,6 +41,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -55,6 +56,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -63,6 +65,7 @@ import com.islammicapp.islamicquizz.Graph
 import com.islammicapp.islamicquizz.data.Categories
 import com.islammicapp.islamicquizz.data.Lifeline
 import com.islammicapp.islamicquizz.data.QuizItem
+import com.islammicapp.islamicquizz.domain.CHOSEN_TIMEOUT
 import com.islammicapp.islamicquizz.domain.QuizKind
 import com.islammicapp.islamicquizz.domain.QuizSpec
 import com.islammicapp.islamicquizz.domain.Rewards
@@ -88,6 +91,23 @@ fun QuizScreen(spec: QuizSpec, instanceId: Int, onExit: () -> Unit, onFinished: 
     var confirmExit by remember { mutableStateOf(false) }
 
     BackHandler { confirmExit = true }
+
+    // Le chrono s'arrête quand l'application passe en arrière-plan ou qu'on demande à quitter.
+    var inForeground by remember { mutableStateOf(true) }
+    LifecycleResumeEffect(vm) {
+        inForeground = true
+        onPauseOrDispose { inForeground = false }
+    }
+    LaunchedEffect(inForeground, confirmExit) { vm.paused = !inForeground || confirmExit }
+
+    // Temps écoulé : même retour sonore et haptique qu'une mauvaise réponse.
+    val heardTimeouts = remember { mutableIntStateOf(vm.timeouts) }
+    LaunchedEffect(vm.timeouts) {
+        if (vm.timeouts > heardTimeouts.intValue) {
+            heardTimeouts.intValue = vm.timeouts
+            Graph.sfx.wrong(view)
+        }
+    }
 
     LaunchedEffect(vm.phase, vm.rewards) {
         val r = vm.rewards
@@ -121,8 +141,12 @@ fun QuizScreen(spec: QuizSpec, instanceId: Int, onExit: () -> Unit, onFinished: 
                             buildString { repeat(3) { append(if (it < vm.lives) "❤️" else "🖤") } },
                             fontSize = 14.sp,
                         )
-                        Text("${vm.score.ar()} نقطة", color = pal.gold, style = MaterialTheme.typography.labelLarge)
-                        if (vm.combo >= 3) Text("🔥 ${vm.combo.ar()}", color = pal.gold, style = MaterialTheme.typography.labelLarge)
+                        if (vm.phase == Phase.REVEALED && vm.selected == CHOSEN_TIMEOUT) {
+                            Text("⏰ انتهى الوقت", color = pal.wrong, style = MaterialTheme.typography.labelLarge)
+                        } else {
+                            Text("${vm.score.ar()} نقطة", color = pal.gold, style = MaterialTheme.typography.labelLarge)
+                            if (vm.combo >= 3) Text("🔥 ${vm.combo.ar()}", color = pal.gold, style = MaterialTheme.typography.labelLarge)
+                        }
                     }
                 } else {
                     Text(
@@ -131,23 +155,7 @@ fun QuizScreen(spec: QuizSpec, instanceId: Int, onExit: () -> Unit, onFinished: 
                     )
                 }
             }
-            val secs = ceil(vm.timeLeftMs / 1000f).toInt()
-            val urgent = vm.timeLeftMs < 6_000
-            Box(contentAlignment = Alignment.Center) {
-                RingProgress(
-                    vm.timeLeftMs / vm.timeCapMs.toFloat(), Modifier.size(56.dp), stroke = 5.dp,
-                    color = if (urgent) pal.wrong else accent,
-                ) {
-                    Text(secs.ar(), color = if (urgent) pal.wrong else pal.text, style = MaterialTheme.typography.titleMedium)
-                }
-                if (vm.timeBonusFlash != 0) {
-                    Text(
-                        (if (vm.timeBonusFlash > 0) "+" else "") + vm.timeBonusFlash.ar() + "ث",
-                        color = pal.correct, style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.align(Alignment.BottomCenter).offset(y = 20.dp),
-                    )
-                }
-            }
+            TimerRing(vm, accent)
         }
         Spacer(Modifier.height(10.dp))
         if (!vm.endless) {
@@ -201,6 +209,38 @@ fun QuizScreen(spec: QuizSpec, instanceId: Int, onExit: () -> Unit, onFinished: 
             confirm = "غادر", dismiss = "تابع اللعب",
             onConfirm = { confirmExit = false; onExit() }, onDismiss = { confirmExit = false },
         )
+    }
+}
+
+/**
+ * Chrono de la question en cours. Isolé dans son propre composable : lui seul se redessine
+ * à chaque tic, pas l'écran entier.
+ */
+@Composable
+private fun TimerRing(vm: QuizViewModel, accent: Color) {
+    val pal = AppTheme.palette
+    val view = LocalView.current
+    val secs = ceil(vm.timeLeftMs / 1000f).toInt()
+    // L'alerte s'allume sur le dernier tiers du temps accordé, et au plus à 5 s de la fin.
+    val urgent = vm.timeLeftMs <= minOf(5_000L, vm.timeCapMs * 3 / 10)
+    val playing = vm.phase == Phase.PLAYING
+    LaunchedEffect(secs, urgent, playing) {
+        if (playing && urgent && secs in 1..3) Graph.sfx.tick(view)
+    }
+    Box(contentAlignment = Alignment.Center) {
+        RingProgress(
+            vm.timeLeftMs / vm.timeCapMs.toFloat(), Modifier.size(56.dp), stroke = 5.dp,
+            color = if (urgent) pal.wrong else accent,
+        ) {
+            Text(secs.ar(), color = if (urgent) pal.wrong else pal.text, style = MaterialTheme.typography.titleMedium)
+        }
+        if (vm.timeBonusFlash != 0) {
+            Text(
+                "+" + vm.timeBonusFlash.ar() + "ث",
+                color = pal.correct, style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.align(Alignment.BottomCenter).offset(y = 20.dp),
+            )
+        }
     }
 }
 

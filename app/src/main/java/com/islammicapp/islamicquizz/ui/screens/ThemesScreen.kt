@@ -61,7 +61,7 @@ fun ThemesScreen(onOpen: (String) -> Unit) {
             Column(Modifier.padding(bottom = 6.dp)) {
                 Text("مواضيع المعرفة", color = pal.gold, style = MaterialTheme.typography.headlineMedium)
                 Text(
-                    "كل موضوع ست مراحل تزداد صعوبة. ارتقِ في المستويات لتفتح مواضيع جديدة.",
+                    "في كل موضوع ${Categories.STAGES.ar()} مراحل تزداد صعوبة. ارتقِ في المستويات لتفتح مواضيع جديدة.",
                     color = pal.textMuted, style = MaterialTheme.typography.bodySmall,
                 )
             }

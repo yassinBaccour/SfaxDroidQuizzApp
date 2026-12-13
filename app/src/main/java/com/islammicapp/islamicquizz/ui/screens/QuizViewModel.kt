@@ -15,8 +15,10 @@ import com.islammicapp.islamicquizz.domain.AnswerRecord
 import com.islammicapp.islamicquizz.domain.CHOSEN_SKIPPED
 import com.islammicapp.islamicquizz.domain.CHOSEN_TIMEOUT
 import com.islammicapp.islamicquizz.domain.Dates
+import com.islammicapp.islamicquizz.domain.Pace
 import com.islammicapp.islamicquizz.domain.QuizKind
 import com.islammicapp.islamicquizz.domain.QuizSpec
+import com.islammicapp.islamicquizz.domain.QuizTimer
 import com.islammicapp.islamicquizz.domain.Rewards
 import com.islammicapp.islamicquizz.domain.SessionSummary
 import kotlinx.coroutines.Job
@@ -29,8 +31,10 @@ enum class Phase { PLAYING, REVEALED, FINISHED }
 
 /**
  * Moteur d'une partie, commun à tous les modes.
- *  - STAGE / DAILY / REVIEW : 10 questions, chrono par question, explication après chaque réponse.
- *  - TIME / TRUEFALSE : mode sans fin, chrono global, 3 vies, la difficulté monte.
+ *  - STAGE / DAILY / REVIEW : 10 questions, explication après chaque réponse.
+ *  - TIME / TRUEFALSE : mode sans fin, 3 vies, la difficulté monte et le temps se resserre.
+ * Dans tous les modes, chaque question a son propre compte à rebours, calculé par [QuizTimer]
+ * d'après sa longueur et sa difficulté ; le laisser s'écouler compte comme une erreur.
  */
 class QuizViewModel(val spec: QuizSpec) : ViewModel() {
 
@@ -41,10 +45,8 @@ class QuizViewModel(val spec: QuizSpec) : ViewModel() {
     val endless = spec.kind == QuizKind.TIME || spec.kind == QuizKind.TRUEFALSE
 
     // --- configuration par mode
-    val questionMs: Long = 20_000L
-    private val totalMs: Long = if (spec.kind == QuizKind.TRUEFALSE) 45_000L else 60_000L
-    private val bonusMs: Long = if (spec.kind == QuizKind.TRUEFALSE) 1_500L else 2_000L
     private val maxLives = 3
+    private val pace = Pace.of(store.current.pace)
 
     private val fixedItems: List<QuizItem> = when (spec.kind) {
         QuizKind.STAGE -> picker.stage(spec.category!!, spec.stage, store.current)
@@ -61,15 +63,20 @@ class QuizViewModel(val spec: QuizSpec) : ViewModel() {
     var index by mutableIntStateOf(0); private set
     var selected by mutableIntStateOf(-1); private set
     var hidden by mutableStateOf<Set<Int>>(emptySet()); private set
-    var timeLeftMs by mutableLongStateOf(if (endless) totalMs else questionMs); private set
-    var timeCapMs by mutableLongStateOf(if (endless) totalMs else questionMs); private set
+    var timeLeftMs by mutableLongStateOf(0L); private set
+    /** Valeur pleine de l'anneau du chrono : le temps accordé, relevé si un joker en ajoute. */
+    var timeCapMs by mutableLongStateOf(1L); private set
     var lives by mutableIntStateOf(maxLives); private set
     var combo by mutableIntStateOf(0); private set
     var score by mutableIntStateOf(0); private set
     var correctCount by mutableIntStateOf(0); private set
     var rewards by mutableStateOf<Rewards?>(null); private set
-    /** +x s ou -x s, affiché brièvement près du chrono. */
+    /** +x s, affiché brièvement près du chrono (joker « وقت إضافي »). */
     var timeBonusFlash by mutableIntStateOf(0); private set
+    /** Questions perdues au temps depuis le début ; l'écran s'en sert pour le retour sonore. */
+    var timeouts by mutableIntStateOf(0); private set
+    /** Chrono suspendu : application en arrière-plan ou fenêtre de confirmation ouverte. */
+    var paused by mutableStateOf(false)
 
     val total: Int get() = if (endless) 0 else fixedItems.size
     val isEmpty: Boolean get() = !endless && fixedItems.isEmpty()
@@ -77,7 +84,9 @@ class QuizViewModel(val spec: QuizSpec) : ViewModel() {
 
     private val records = ArrayList<AnswerRecord>()
     private var maxCombo = 0
-    private var questionStart = System.currentTimeMillis()
+    /** Temps accordé à la question en cours, et temps déjà passé dessus (hors pauses). */
+    private var allowedMs = 1L
+    private var spentMs = 0L
     private var ticker: Job? = null
     private var advance: Job? = null
 
@@ -103,11 +112,11 @@ class QuizViewModel(val spec: QuizSpec) : ViewModel() {
         selected = -1
         hidden = emptySet()
         phase = Phase.PLAYING
-        questionStart = System.currentTimeMillis()
-        if (!endless) {
-            timeCapMs = questionMs
-            timeLeftMs = questionMs
-        }
+        spentMs = 0L
+        allowedMs = QuizTimer.allowedMs(item, spec.kind, spec.stage, correctCount, pace) +
+            if (records.isEmpty()) QuizTimer.FIRST_QUESTION_GRACE_MS else 0L
+        timeCapMs = allowedMs
+        timeLeftMs = allowedMs
     }
 
     private fun startTicker() {
@@ -119,19 +128,12 @@ class QuizViewModel(val spec: QuizSpec) : ViewModel() {
                 val now = System.currentTimeMillis()
                 val dt = now - last
                 last = now
-                if (phase == Phase.PLAYING) {
+                if (phase == Phase.PLAYING && !paused) {
+                    spentMs += dt
                     timeLeftMs = (timeLeftMs - dt).coerceAtLeast(0)
-                    if (timeLeftMs == 0L) onTimeout()
+                    if (timeLeftMs == 0L) answer(CHOSEN_TIMEOUT) // temps écoulé : une erreur (et une vie dans les défis)
                 }
             }
-        }
-    }
-
-    private fun onTimeout() {
-        if (endless) {
-            finish()
-        } else {
-            answer(CHOSEN_TIMEOUT)
         }
     }
 
@@ -141,21 +143,19 @@ class QuizViewModel(val spec: QuizSpec) : ViewModel() {
         if (phase != Phase.PLAYING) return null
         val ok = choice == item.correct
         selected = choice
-        records += AnswerRecord(item, choice, System.currentTimeMillis() - questionStart)
+        records += AnswerRecord(item, choice, spentMs, allowedMs)
 
         if (ok) {
             correctCount++
             combo++
             maxCombo = maxOf(maxCombo, combo)
-            score += 10 * item.difficulty + (combo - 1).coerceAtMost(10) * 2
-            if (endless) {
-                timeLeftMs = (timeLeftMs + bonusMs).coerceAtMost(totalMs + 30_000L)
-                timeCapMs = maxOf(timeCapMs, timeLeftMs)
-                flash(+(bonusMs / 1000).toInt())
-            }
+            // points : difficulté + série en cours, et dans les défis une prime de rapidité
+            val speed = if (endless) (SPEED_BONUS * timeLeftMs / allowedMs).toInt().coerceIn(0, SPEED_BONUS) else 0
+            score += 10 * item.difficulty + (combo - 1).coerceAtMost(10) * 2 + speed
         } else {
             combo = 0
             if (endless) lives--
+            if (choice == CHOSEN_TIMEOUT) timeouts++
         }
 
         phase = Phase.REVEALED
@@ -207,7 +207,7 @@ class QuizViewModel(val spec: QuizSpec) : ViewModel() {
         val item = current ?: return false
         if (phase != Phase.PLAYING) return false
         if (!store.use(Lifeline.SKIP)) return false
-        records += AnswerRecord(item, CHOSEN_SKIPPED, System.currentTimeMillis() - questionStart)
+        records += AnswerRecord(item, CHOSEN_SKIPPED, spentMs, allowedMs)
         phase = Phase.REVEALED
         selected = -1
         if (endless) loadNext() else {
@@ -239,5 +239,10 @@ class QuizViewModel(val spec: QuizSpec) : ViewModel() {
     override fun onCleared() {
         ticker?.cancel()
         advance?.cancel()
+    }
+
+    private companion object {
+        /** Points offerts au plus pour une réponse éclair dans les défis sans fin. */
+        const val SPEED_BONUS = 5
     }
 }

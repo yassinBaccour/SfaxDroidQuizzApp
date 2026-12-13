@@ -140,11 +140,11 @@ fun HomeScreen(onStart: (QuizSpec) -> Unit, onOpenCategory: (String) -> Unit, on
         SectionTitle("تحدّيات سريعة")
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ModeCard(
-                "⚡", "تحدّي الزمن", if (player.bestTime > 0) "رقمك: ${player.bestTime.ar()}" else "٦٠ ثانية و٣ فرص",
+                "⚡", "تحدّي الزمن", if (player.bestTime > 0) "رقمك: ${player.bestTime.ar()}" else "سباق مع الثواني · ٣ فرص",
                 listOf(Color(0xFFEF6C4D), Color(0xFFB8321F)), Modifier.weight(1f),
             ) { onStart(QuizSpec(QuizKind.TIME)) }
             ModeCard(
-                "⚖️", "صحيح أم خطأ", if (player.bestTf > 0) "رقمك: ${player.bestTf.ar()}" else "٤٥ ثانية من السرعة",
+                "⚖️", "صحيح أم خطأ", if (player.bestTf > 0) "رقمك: ${player.bestTf.ar()}" else "عبارات خاطفة · ٣ فرص",
                 listOf(Color(0xFF4A8CE8), Color(0xFF2A4FA6)), Modifier.weight(1f),
             ) { onStart(QuizSpec(QuizKind.TRUEFALSE)) }
         }

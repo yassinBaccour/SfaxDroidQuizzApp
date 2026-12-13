@@ -16,7 +16,8 @@ data class Category(
 )
 
 object Categories {
-    const val STAGES = 6
+    /** Étapes du parcours de chaque thème (la banque compte de quoi les remplir sans se répéter). */
+    const val STAGES = 10
     const val QUESTIONS_PER_STAGE = 10
 
     val all: List<Category> = listOf(

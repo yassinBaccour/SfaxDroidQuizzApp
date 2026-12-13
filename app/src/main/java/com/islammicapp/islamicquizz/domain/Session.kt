@@ -10,8 +10,13 @@ data class QuizSpec(val kind: QuizKind, val category: String? = null, val stage:
 const val CHOSEN_TIMEOUT = -1
 const val CHOSEN_SKIPPED = -2
 
-data class AnswerRecord(val item: QuizItem, val chosen: Int, val timeMs: Long) {
+/**
+ * @param timeMs temps mis à répondre.
+ * @param allowedMs temps qui était accordé pour cette question (0 si inconnu).
+ */
+data class AnswerRecord(val item: QuizItem, val chosen: Int, val timeMs: Long, val allowedMs: Long = 0) {
     val skipped: Boolean get() = chosen == CHOSEN_SKIPPED
+    val timedOut: Boolean get() = chosen == CHOSEN_TIMEOUT
     val isCorrect: Boolean get() = chosen == item.correct
 }
 

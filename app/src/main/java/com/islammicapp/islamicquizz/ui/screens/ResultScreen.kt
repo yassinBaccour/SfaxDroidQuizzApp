@@ -53,6 +53,7 @@ import com.islammicapp.islamicquizz.domain.QuizKind
 import com.islammicapp.islamicquizz.domain.QuizSpec
 import com.islammicapp.islamicquizz.domain.Rewards
 import com.islammicapp.islamicquizz.domain.ar
+import com.islammicapp.islamicquizz.domain.toArabicDigits
 import com.islammicapp.islamicquizz.ui.components.AnimatedStars
 import com.islammicapp.islamicquizz.ui.components.BodyText
 import com.islammicapp.islamicquizz.ui.components.Confetti
@@ -85,7 +86,7 @@ fun ResultScreen(
 
     val title = when {
         spec.kind == QuizKind.STAGE -> when (rewards.stars) { 3 -> "ممتاز! علامة كاملة"; 2 -> "أحسنت!"; 1 -> "نجحت!"; else -> "حاول مرة أخرى" }
-        endless -> if (rewards.isRecord) "رقم قياسي جديد! 🏆" else "انتهى الوقت"
+        endless -> if (rewards.isRecord) "رقم قياسي جديد! 🏆" else "انتهى التحدّي"
         else -> if (good) "أحسنت!" else "لا بأس، تابع التعلّم"
     }
 
@@ -108,6 +109,15 @@ fun ResultScreen(
                 else "${rewards.correct.ar()} من ${rewards.total.ar()} إجابات صحيحة",
                 color = pal.text, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center,
             )
+            // ---- rapidité : temps moyen des réponses données (hors questions passées ou perdues au temps)
+            val timed = rewards.records.filter { it.chosen >= 0 && it.timeMs > 0 }
+            if (timed.size >= 3) {
+                val avg = timed.sumOf { it.timeMs } / timed.size
+                Text(
+                    "⏱️ متوسط زمن الإجابة: " + "${avg / 1000}٫${avg % 1000 / 100}".toArabicDigits() + " ث",
+                    color = pal.textMuted, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center,
+                )
+            }
 
             // ---- récompenses
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -40,6 +40,8 @@ data class PlayerState(
     val haptics: Boolean = true,
     /** 0 = automatique, 1 = sombre, 2 = clair. */
     val theme: Int = 1,
+    /** Rythme du minuteur : 0 = posé, 1 = normal, 2 = rapide (voir domain.Pace). */
+    val pace: Int = 1,
 
     val legacyImported: Boolean = false,
     /** XP offerte en reprise de l'ancienne version, à annoncer une fois. */
@@ -65,7 +67,7 @@ data class PlayerState(
         o.put("bestTime", bestTime).put("bestTf", bestTf).put("bestCombo", bestCombo)
         o.put("catAnswered", mapToJson(catAnswered)).put("catCorrect", mapToJson(catCorrect))
         o.put("achievements", JSONArray(achievements.toList()))
-        o.put("sound", sound).put("haptics", haptics).put("theme", theme)
+        o.put("sound", sound).put("haptics", haptics).put("theme", theme).put("pace", pace)
         o.put("legacyImported", legacyImported).put("legacyBonus", legacyBonus)
         return o.toString()
     }
@@ -94,6 +96,7 @@ data class PlayerState(
                     achievements = jsonToSet(o.optJSONArray("achievements")),
                     sound = o.optBoolean("sound", true), haptics = o.optBoolean("haptics", true),
                     theme = o.optInt("theme", d.theme),
+                    pace = o.optInt("pace", d.pace).coerceIn(0, 2),
                     legacyImported = o.optBoolean("legacyImported"), legacyBonus = o.optInt("legacyBonus"),
                 )
             } catch (_: Exception) {

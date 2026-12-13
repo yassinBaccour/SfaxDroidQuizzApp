@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.islammicapp.islamicquizz.Graph
 import com.islammicapp.islamicquizz.data.Categories
 import com.islammicapp.islamicquizz.domain.Achievements
+import com.islammicapp.islamicquizz.domain.Pace
 import com.islammicapp.islamicquizz.domain.Progression
 import com.islammicapp.islamicquizz.domain.ar
 import com.islammicapp.islamicquizz.ui.components.ConfirmDialog
@@ -140,25 +141,20 @@ fun ProfileScreen() {
                 SettingSwitch("📳", "الاهتزاز", p.haptics) { Graph.store.setHaptics(it) }
                 Spacer(Modifier.height(4.dp))
                 Text("🎨  المظهر", color = pal.text, style = MaterialTheme.typography.titleSmall)
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("تلقائي", "ليلي", "نهاري").forEachIndexed { i, label ->
-                        val on = p.theme == i
-                        Box(
-                            Modifier.weight(1f).clip(RoundedCornerShape(14.dp))
-                                .background(if (on) pal.goldBrush else Brush.horizontalGradient(listOf(pal.card, pal.card)))
-                                .border(1.dp, if (on) androidx.compose.ui.graphics.Color.Transparent else pal.border, RoundedCornerShape(14.dp))
-                                .bounceClick { Graph.store.setTheme(i) }
-                                .padding(vertical = 10.dp),
-                            contentAlignment = Alignment.Center,
-                        ) { Text(label, color = if (on) pal.onGold else pal.text, style = MaterialTheme.typography.labelLarge) }
-                    }
-                }
+                SettingChoice(listOf("تلقائي", "ليلي", "نهاري"), p.theme) { Graph.store.setTheme(it) }
+                Spacer(Modifier.height(4.dp))
+                Text("⏱️  سرعة المؤقّت", color = pal.text, style = MaterialTheme.typography.titleSmall)
+                SettingChoice(Pace.entries.map { it.label }, p.pace) { Graph.store.setPace(it) }
+                Text(
+                    "يُحسب وقت كل سؤال بحسب طوله وصعوبته. هذا الخيار لا يغيّر تحدّي الزمن ولا «صحيح أم خطأ».",
+                    color = pal.textMuted, style = MaterialTheme.typography.bodySmall,
+                )
             }
         }
 
         GhostButton("إعادة تعيين التقدّم", { confirmReset = true }, Modifier.fillMaxWidth())
         Text(
-            "اختبر معرفتك في الإسلام · الإصدار ٢٫٠\n${Graph.repository.totalCount.ar()} سؤالًا في ${Categories.all.size.ar()} موضوعًا",
+            "اختبر معرفتك في الإسلام · الإصدار ٢٫١\n${Graph.repository.totalCount.ar()} سؤالًا في ${Categories.all.size.ar()} موضوعًا",
             color = pal.textMuted, style = MaterialTheme.typography.labelSmall,
             textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
         )
@@ -184,6 +180,25 @@ private fun Stat(emoji: String, value: String, label: String, modifier: Modifier
         Column {
             Text(value, color = pal.text, style = MaterialTheme.typography.titleLarge)
             Text(label, color = pal.textMuted, style = MaterialTheme.typography.labelSmall)
+        }
+    }
+}
+
+/** Choix exclusif entre quelques libellés (apparence, rythme du minuteur…). */
+@Composable
+private fun SettingChoice(labels: List<String>, selected: Int, onSelect: (Int) -> Unit) {
+    val pal = AppTheme.palette
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        labels.forEachIndexed { i, label ->
+            val on = selected == i
+            Box(
+                Modifier.weight(1f).clip(RoundedCornerShape(14.dp))
+                    .background(if (on) pal.goldBrush else Brush.horizontalGradient(listOf(pal.card, pal.card)))
+                    .border(1.dp, if (on) androidx.compose.ui.graphics.Color.Transparent else pal.border, RoundedCornerShape(14.dp))
+                    .bounceClick { onSelect(i) }
+                    .padding(vertical = 10.dp),
+                contentAlignment = Alignment.Center,
+            ) { Text(label, color = if (on) pal.onGold else pal.text, style = MaterialTheme.typography.labelLarge) }
         }
     }
 }

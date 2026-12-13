@@ -49,6 +49,7 @@ fun SplashScreen(onDone: () -> Unit) {
     LaunchedEffect(Unit) {
         // La lune grandit pendant que la banque de questions se charge en arrière-plan.
         Graph.repository.load()
+        Graph.store.forgetUnknownQuestions(Graph.repository::contains)
         phase.animateTo(1f, tween(1500, easing = FastOutSlowInEasing))
         reveal.animateTo(1f, tween(600))
         delay(450)

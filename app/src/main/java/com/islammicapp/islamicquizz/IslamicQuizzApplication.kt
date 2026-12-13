@@ -67,6 +67,11 @@ class Sfx(context: Context, private val settings: () -> com.islammicapp.islamicq
         if (settings().haptics) view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
     }
 
+    /** Battement des dernières secondes du chrono. */
+    fun tick(view: View) {
+        if (settings().haptics) view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+    }
+
     private fun haptic(view: View, ok: Boolean) {
         if (!settings().haptics) return
         val type = if (Build.VERSION.SDK_INT >= 30) {
