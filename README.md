@@ -1,36 +1,36 @@
-# اختبر معرفتك في الإسلام — Islamic Quizz
+# اختبر معرفتك في الإسلام —  Quizz
 
-An Android quiz app to test and grow your knowledge of Islam. **The quiz is in Arabic only**: all questions, answers, explanations and the whole interface are in Arabic, laid out right-to-left. The app is **fully offline**: no permissions, no ads, no tracking.
+تطبيق أندرويد للاختبار في المعرفة الإسلامية، يساعدك على اختبار معلوماتك وتنميتها بأسلوب ممتع. **الاختبار باللغة العربية فقط**: الأسئلة والأجوبة والشروحات والواجهة كلها بالعربية، وباتجاه الكتابة من اليمين إلى اليسار. يعمل التطبيق **بالكامل دون اتصال بالإنترنت**: بلا أذونات، ولا إعلانات، ولا تتبّع.
 
-## Features
+## المميزات
 
-- **About 2,000 multiple-choice questions** (4 choices) across **12 themes**: Quran, Hadith, Prophets, Companions, Seerah, Worship, History, Places, Names of Allah, Manners, Occasions and General Knowledge. Every question has an explanation and is ranked from easiest to hardest.
-- **About 450 true / false statements.**
-- **Five game modes**:
-  - **Theme journey**: 10 stages per theme, 1 to 3 stars depending on your score, with difficulty rising at each stage.
-  - **Daily challenge**: the same 10 questions for every player, once a day.
-  - **Timed challenge**: endless, 3 lives, an ever tighter timer, and a saved high score.
-  - **True / false**: same rules as the timed challenge.
-  - **Mistake review**: replay the questions you missed until you get them right.
-- **Per-question timer** based on text length, difficulty and stage. Players pick their own pace (relaxed, normal, fast).
-- **Progression**: XP, levels, 10 ranks shown as moon phases, themes unlocked by level, daily streak, daily gift and 25 achievements.
-- **Lifelines** bought with earned coins: 50/50, skip the question, +10 seconds.
-- **Hijri calendar events**: double XP during Ramadan, a weekly theme, and seasonal banners (Ramadan, Hajj, Muharram).
-- Arabic fonts: Tajawal for the interface and Amiri for the questions.
+- **نحو ٢٠٠٠ سؤال بأربعة خيارات** موزعة على **١٢ موضوعًا**: القرآن الكريم، الحديث الشريف، الأنبياء، الصحابة، السيرة النبوية، العبادات، التاريخ الإسلامي، الأماكن، أسماء الله الحسنى، الآداب، المناسبات، والثقافة العامة. لكل سؤال شرح، ومرتّبة من الأسهل إلى الأصعب.
+- **نحو ٤٥٠ عبارة صح / خطأ.**
+- **خمسة أنماط للّعب**:
+  - **مسار المواضيع**: ١٠ مراحل لكل موضوع، من نجمة إلى ثلاث نجوم بحسب النتيجة، وتزداد الصعوبة مع كل مرحلة.
+  - **التحدي اليومي**: الأسئلة العشرة نفسها لجميع اللاعبين، مرة واحدة في اليوم.
+  - **تحدي الوقت**: بلا نهاية، ٣ أرواح، ومؤقّت يزداد ضيقًا، مع حفظ الرقم القياسي.
+  - **صح / خطأ**: القواعد نفسها كما في تحدي الوقت.
+  - **مراجعة الأخطاء**: أعد لعب الأسئلة التي أخطأت فيها حتى تتقنها.
+- **مؤقّت لكل سؤال** يعتمد على طول النص والصعوبة والمرحلة، ويختار اللاعب إيقاعه (متأنٍّ، عادي، سريع).
+- **التقدّم**: نقاط الخبرة، والمستويات، و١٠ رتب على شكل أطوار القمر، ومواضيع تُفتح بحسب المستوى، وسلسلة الأيام المتتالية، وهدية اليوم، و٢٥ إنجازًا.
+- **وسائل المساعدة** تُشترى بالعملات المكتسبة: حذف إجابتين، وتخطّي السؤال، و١٠ ثوانٍ إضافية.
+- **مناسبات التقويم الهجري**: ضعف نقاط الخبرة في رمضان، وموضوع الأسبوع، ولافتات المواسم (رمضان، الحج، محرّم).
+- الخطوط: «تجوّل» (Tajawal) للواجهة، و«الأميري» (Amiri) للأسئلة.
 
-## Technical details
+## المعلومات التقنية
 
 | | |
 |---|---|
-| Application ID | `com.islammicapp.islamicquizz` |
-| Language / UI | Kotlin, Jetpack Compose (Material 3) |
-| Android SDK | `minSdk 24`, `targetSdk 36` |
-| Storage | SharedPreferences (player state as JSON) |
-| Questions | `app/src/main/assets/questions/*.json` |
+| معرّف التطبيق | `com.islammicapp.islamicquizz` |
+| اللغة / الواجهة | Kotlin وJetpack Compose (Material 3) |
+| إصدارات أندرويد | `minSdk 24` و`targetSdk 36` |
+| التخزين | SharedPreferences (حالة اللاعب بصيغة JSON) |
+| الأسئلة | `app/src/main/assets/questions/*.json` |
 
-## Build and run
+## البناء والتشغيل
 
-You need the JDK bundled with Android Studio.
+يلزم JDK المرفق مع Android Studio.
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
@@ -39,20 +39,20 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n com.islammicapp.islamicquizz/.MainActivity
 ```
 
-## Adding questions
+## إضافة أسئلة
 
-Each theme is a JSON file with one question per line, written in Arabic:
+كل موضوع ملف JSON فيه سؤال في كل سطر، مكتوب بالعربية:
 
 ```json
 {"q":"السؤال؟","o":["أ","ب","ج","د"],"a":2,"d":1,"e":"شرح قصير"}
 ```
 
-`a` is the index of the correct answer (0 to 3), `d` is the difficulty (1 to 3) and `e` is the explanation, which is required. For true / false, use `{"q":"…","a":true,"d":2,"e":"…"}` in `truefalse.json`. The unit tests (`QuizDataTest`) check the integrity of the question bank.
+`a` هو رقم الإجابة الصحيحة (من ٠ إلى ٣)، و`d` درجة الصعوبة (من ١ إلى ٣)، و`e` الشرح وهو إلزامي. أما صح / خطأ فاستخدم `{"q":"…","a":true,"d":2,"e":"…"}` في الملف `truefalse.json`. وتتحقق الاختبارات الآلية (`QuizDataTest`) من سلامة بنك الأسئلة.
 
-## Religious content
+## المحتوى الشرعي
 
-The questions keep to widely agreed facts and avoid topics on which the schools differ. The content **must be reviewed by a qualified person before any release**, especially the explanations.
+تقتصر الأسئلة على الحقائق المتفق عليها، وتتجنب المسائل التي تختلف فيها المذاهب. **يجب أن يراجع المحتوى شخصٌ مؤهَّل قبل أي نشر**، ولا سيما الشروحات.
 
-## Documentation
+## التوثيق
 
-`CARTOGRAPHIE.md` (in French) describes the game rules, progression and code structure in detail.
+يشرح الملف `CARTOGRAPHIE.md` (بالفرنسية) قواعد اللعب والتقدّم وبنية الشيفرة بالتفصيل.
